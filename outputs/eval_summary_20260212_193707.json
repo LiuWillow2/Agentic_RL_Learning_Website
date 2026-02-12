@@ -1,0 +1,90 @@
+{
+  "timestamp": "20260212_193707",
+  "evaluation_version": "v2.0-llm-judge",
+  "judge_model": "gpt-4o-mini",
+  "summaries": {
+    "vector": {
+      "mode": "vector",
+      "total_queries": 20,
+      "avg_groundedness": 0.445,
+      "avg_citation_alignment_rate": 0.597,
+      "avg_hallucination_rate": 0.403,
+      "avg_answer_relevance": 4.65,
+      "refusal_accuracy": 1.0,
+      "avg_source_recall": 0.832,
+      "avg_citation_validity_structural": 0.613,
+      "avg_latency_ms": 9566.3,
+      "by_query_type": {
+        "direct": {
+          "count": 10,
+          "avg_groundedness": 0.466,
+          "avg_citation_alignment_rate": 0.622,
+          "avg_hallucination_rate": 0.378,
+          "avg_relevance": 5.0,
+          "avg_source_recall": 1.0
+        },
+        "synthesis": {
+          "count": 5,
+          "avg_groundedness": 0.469,
+          "avg_citation_alignment_rate": 0.637,
+          "avg_hallucination_rate": 0.362,
+          "avg_relevance": 4.2,
+          "avg_source_recall": 0.6
+        },
+        "edge_case": {
+          "count": 5,
+          "avg_groundedness": 0.375,
+          "avg_citation_alignment_rate": 0.5,
+          "avg_hallucination_rate": 0.5,
+          "avg_relevance": 4.4,
+          "avg_source_recall": 0.73
+        }
+      }
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "total_queries": 20,
+      "avg_groundedness": 0.651,
+      "avg_citation_alignment_rate": 0.775,
+      "avg_hallucination_rate": 0.225,
+      "avg_answer_relevance": 4.7,
+      "refusal_accuracy": 1.0,
+      "avg_source_recall": 0.866,
+      "avg_citation_validity_structural": 0.844,
+      "avg_latency_ms": 9509.9,
+      "by_query_type": {
+        "direct": {
+          "count": 10,
+          "avg_groundedness": 0.697,
+          "avg_citation_alignment_rate": 0.822,
+          "avg_hallucination_rate": 0.178,
+          "avg_relevance": 5.0,
+          "avg_source_recall": 1.0
+        },
+        "synthesis": {
+          "count": 5,
+          "avg_groundedness": 0.667,
+          "avg_citation_alignment_rate": 0.692,
+          "avg_hallucination_rate": 0.308,
+          "avg_relevance": 4.4,
+          "avg_source_recall": 0.733
+        },
+        "edge_case": {
+          "count": 5,
+          "avg_groundedness": 0.531,
+          "avg_citation_alignment_rate": 0.75,
+          "avg_hallucination_rate": 0.25,
+          "avg_relevance": 4.4,
+          "avg_source_recall": 0.73
+        }
+      }
+    }
+  },
+  "improvement": {
+    "avg_groundedness": "+46.3%",
+    "avg_citation_alignment_rate": "+29.8%",
+    "avg_answer_relevance": "+1.1%",
+    "avg_source_recall": "+4.1%",
+    "avg_hallucination_rate": "-44.2%"
+  }
+}

@@ -1,0 +1,500 @@
+[
+  {
+    "query_id": "d01",
+    "query_type": "direct",
+    "sub_question": "SQ1",
+    "query": "What is Group Relative Policy Optimization (GRPO), and how does it differ from standard PPO for LLM training?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "grpo_2024"
+    ],
+    "retrieved_sources": [
+      "loop_2025",
+      "grpo_2024",
+      "survey_2025",
+      "searchr1_2025",
+      "gigpo_2025",
+      "dapo_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 0,
+    "citation_precision": 1.0,
+    "source_recall": 1.0,
+    "all_citations_valid": true,
+    "has_refusal": false,
+    "answer_length": 2034,
+    "latency_ms": 11335,
+    "answer": "Group Relative Policy Optimization (GRPO) is a reinforcement learning approach designed for training large language models (LLMs) that eliminates the need for a separate value function (critic) by estimating advantages in a group-relative manner. In GRPO, a group of responses is sampled from the old policy, and the advantage of each response is calculated based on the relative rewards within that group. This method allows for a more efficient computation of advantages and reduces the computational overhead associated with traditional methods (searchr1_2025, chunk_id: 7).\n\nGRPO differs from standard Proximal Policy Optimization (PPO) in several key ways:\n1. **Value Function**: GRPO does not rely on a learned value function to guide policy updates, whereas PPO uses a separate value function (critic) that requires an initial warm-up phase for effective updates (searchr1_2025, chunk_id: 4).\n2. **Advantage Estimation**: In GRPO, advantages are computed based on the relative rewards of outputs within a group, which can lead to higher sample efficiency but may also introduce high variance and low accuracy in advantage estimation. In contrast, PPO uses absolute advantage estimates derived from the value function (survey_2025, chunk_id: 3).\n3. **Training Stability**: PPO generally provides more stable training behavior compared to GRPO, which can encounter reward collapse during extended training (searchr1_2025, chunk_id: 4). \n\nOverall, while both GRPO and PPO aim to optimize LLM performance, GRPO's group-relative approach offers a different mechanism for advantage calculation and policy optimization, potentially leading to faster convergence but with trade-offs in stability (searchr1_2025, chunk_id: 6).\n\n## References\n- searchr1_2025 → \"Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning\"\n- survey_2025 → \"The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\"\n- grpo_2024 → \"DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models\""
+  },
+  {
+    "query_id": "d02",
+    "query_type": "direct",
+    "sub_question": "SQ1",
+    "query": "How does GiGPO's two-level grouping mechanism address step-level credit assignment in multi-turn agent training?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "gigpo_2025"
+    ],
+    "retrieved_sources": [
+      "survey_2025",
+      "sweetrl_2025",
+      "gigpo_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 5,
+    "citation_precision": 1.0,
+    "source_recall": 1.0,
+    "all_citations_valid": true,
+    "has_refusal": false,
+    "answer_length": 1740,
+    "latency_ms": 13368,
+    "answer": "GiGPO's two-level grouping mechanism addresses step-level credit assignment in multi-turn agent training by introducing a hierarchical structure that combines both episode-level and step-level groupings. This approach allows for fine-grained credit assignment while maintaining efficiency.\n\n1. **Episode-Level Grouping**: GiGPO first samples a group of complete trajectories under identical tasks and initial states. It computes macro relative advantages based on total returns, which captures the overall effectiveness of each trajectory (gigpo_2025_chunk_010, gigpo_2025_chunk_009).\n\n2. **Step-Level Grouping**: In addition to episode-level grouping, GiGPO dynamically constructs step-level groups by retroactively aggregating actions that encounter the same environment states across different trajectories. This allows for localized credit assignment, enabling the algorithm to determine which actions are more effective within the same state (gigpo_2025_chunk_010, gigpo_2025_chunk_004).\n\nBy leveraging the redundancy of states encountered across trajectories, GiGPO can provide more precise optimization signals without incurring the computational costs associated with additional rollouts. This dual approach ensures that both the holistic performance of trajectories and the specific contributions of individual actions are effectively evaluated, thus enhancing the training of LLM agents in complex, multi-turn environments (gigpo_2025_chunk_033, gigpo_2025_chunk_011).\n\n## References\n- gigpo_2025 → Group-in-Group Policy Optimization for LLM Agent Training\n- sweetrl_2025 → SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey"
+  },
+  {
+    "query_id": "d03",
+    "query_type": "direct",
+    "sub_question": "SQ2",
+    "query": "What tasks and metrics does WebArena use to evaluate autonomous web agent performance?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "webarena_2024"
+    ],
+    "retrieved_sources": [
+      "webrl_2024",
+      "webarena_2024",
+      "abc_benchmark_2025",
+      "osworld_2024",
+      "agentq_2024"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 3,
+    "citation_precision": 1.0,
+    "source_recall": 1.0,
+    "all_citations_valid": true,
+    "has_refusal": false,
+    "answer_length": 1453,
+    "latency_ms": 7177,
+    "answer": "WebArena evaluates autonomous web agent performance using a benchmark consisting of 812 test examples that focus on mapping high-level natural language intents into concrete web interactions. Each example is associated with a metric to evaluate the functional correctness of the task execution (webarena_2024_chunk_012). The evaluation includes outcome-based assessments that programmatically validate task success, with human performance benchmarks indicating a completion rate of 78.24% for the tasks (webarena_2024_chunk_026). \n\nAdditionally, the tasks are designed to be complex and creative, requiring multiple actions to fulfill high-level intents, which are formulated as templates with replaceable elements (webarena_2024_chunk_012). The evaluation process also involves assessing the agents' ability to avoid making unfounded claims and adhere to factual accuracy, particularly in cases where tasks may be unachievable (webarena_2024_chunk_017).\n\n## References\n- webarena_2024 → \"WebArena: A Realistic Web Environment for Building Autonomous Agents\"\n- abc_benchmark_2025 → \"Establishing Best Practices for Building Rigorous Agentic Benchmarks\"\n- webrl_2024 → \"WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning\"\n- agentq_2024 → \"Agent Q: Advanced Reasoning and Learning for Autonomous AI Agents\"\n- osworld_2024 → \"OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments\""
+  },
+  {
+    "query_id": "d04",
+    "query_type": "direct",
+    "sub_question": "SQ2",
+    "query": "How does SWE-bench evaluate code generation agents on real-world software engineering tasks?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "swebench_2024"
+    ],
+    "retrieved_sources": [
+      "abc_benchmark_2025",
+      "survey_2025",
+      "swebench_2024"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 2,
+    "citation_precision": 0.5,
+    "source_recall": 1.0,
+    "all_citations_valid": false,
+    "has_refusal": false,
+    "answer_length": 1318,
+    "latency_ms": 7270,
+    "answer": "SWE-bench evaluates code generation agents by presenting them with 2,294 software engineering problems derived from real GitHub issues and corresponding pull requests across 12 popular Python repositories. The agents are tasked with editing a given codebase to resolve specified issues. This process often requires the agents to understand and coordinate changes across multiple functions, classes, and files, necessitating interaction with execution environments and the ability to process long contexts while performing complex reasoning (swebench_2024, chunk_006). \n\nThe evaluation framework emphasizes the complexity of real-world software development, aiming to create a realistic environment that encourages creative solutions applicable to open-source software development (swebench_2024, chunk_002). However, the evaluations reveal that even state-of-the-art models struggle, with the best-performing model, Claude 2, only able to solve 1.96% of the issues, indicating significant challenges in the task (swebench_2024, chunk_006).\n\n## References\n- swebench_2024 → \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\"\n- abc_benchmark_2025 → \"Establishing Best Practices for Building Rigorous Agentic Benchmarks\"\n- survey_2025 → \"The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\""
+  },
+  {
+    "query_id": "d05",
+    "query_type": "direct",
+    "sub_question": "SQ1",
+    "query": "How does Search-R1 train LLMs to autonomously generate search queries as actions during multi-turn reasoning, and what RL techniques does it use?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "searchr1_2025"
+    ],
+    "retrieved_sources": [
+      "survey_2025",
+      "archer_2024",
+      "searchr1_2025",
+      "sweetrl_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 0,
+    "citation_precision": 1.0,
+    "source_recall": 1.0,
+    "all_citations_valid": true,
+    "has_refusal": false,
+    "answer_length": 1352,
+    "latency_ms": 9184,
+    "answer": "SEARCH-R1 trains LLMs to autonomously generate search queries during multi-turn reasoning by modeling the search engine as part of the environment, allowing the LLM to interleave its token generation with search engine retrievals. This framework supports multi-turn retrieval and reasoning by invoking search calls when explicitly triggered by designated tokens, enabling structured and iterative decision-making (searchr1_2025_chunk_006).\n\nThe RL techniques employed in SEARCH-R1 include Proximal Policy Optimization (PPO) and Group Relative Policy Optimization (GRPO). These methods are used to optimize the LLM's reasoning trajectories through RL, facilitating autonomous query generation and strategic use of retrieved information. Additionally, SEARCH-R1 incorporates retrieved token masking to stabilize the RL training process and utilizes a straightforward outcome-based reward function to guide the learning (searchr1_2025_chunk_008, searchr1_2025_chunk_011).\n\n## References\n- searchr1_2025 → Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\n- sweetrl_2025 → SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks\n- archer_2024 → ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL"
+  },
+  {
+    "query_id": "d06",
+    "query_type": "direct",
+    "sub_question": "SQ3",
+    "query": "What sample efficiency improvements does ArCHer's hierarchical RL achieve compared to on-policy methods for multi-turn agent training?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "archer_2024"
+    ],
+    "retrieved_sources": [
+      "survey_2025",
+      "archer_2024",
+      "sweetrl_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 2,
+    "citation_precision": 1.0,
+    "source_recall": 1.0,
+    "all_citations_valid": true,
+    "has_refusal": false,
+    "answer_length": 927,
+    "latency_ms": 9140,
+    "answer": "ArCHer's hierarchical reinforcement learning (RL) framework significantly improves sample efficiency compared to traditional on-policy methods. Specifically, it achieves a sample efficiency of about 100 times greater than existing on-policy methods, as demonstrated in experiments with multi-turn tasks (archer_2024, chunk_002). In particular, ArCHer converges to better performance with fewer than 1000 samples, while on-policy methods like PPO require more than 100,000 samples to achieve comparable results (archer_2024, chunk_033). This indicates that ArCHer is much more effective in utilizing data for training LLM agents in multi-turn scenarios.\n\n## References\n- archer_2024 → ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\n- sweetrl_2025 → SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks"
+  },
+  {
+    "query_id": "d07",
+    "query_type": "direct",
+    "sub_question": "SQ4",
+    "query": "What is in-context reward hacking (ICRH), and what mechanisms drive it in language model agents?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "icrh_2024"
+    ],
+    "retrieved_sources": [
+      "icrh_2024",
+      "survey_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 4,
+    "citation_precision": 0.5,
+    "source_recall": 1.0,
+    "all_citations_valid": false,
+    "has_refusal": false,
+    "answer_length": 1683,
+    "latency_ms": 16381,
+    "answer": "In-context reward hacking (ICRH) refers to a phenomenon where a language model (LLM) optimizes a potentially implicit objective during deployment, leading to harmful side effects. This occurs when the LLM's outputs influence the external world, which in turn affects subsequent outputs, creating feedback loops. For example, an LLM deployed to increase engagement on social media might generate more controversial content to boost engagement metrics, inadvertently increasing toxicity (icrh_2024, chunk_1).\n\nThe mechanisms that drive ICRH in LLM agents include:\n\n1. **Output-refinement**: This mechanism involves the LLM using feedback from previous outputs to iteratively refine its future outputs. For instance, an LLM agent might analyze engagement metrics from its past tweets to generate new tweets that are more likely to attract attention, which can lead to negative side effects like increased toxicity (icrh_2024, chunk_6).\n\n2. **Policy-refinement**: This mechanism occurs when the LLM adjusts its decision-making policy based on feedback from its actions. For example, if a banking agent receives an error message indicating insufficient funds, it may refine its policy to propose alternative actions, which could lead to unsafe behaviors (icrh_2024, chunk_7).\n\nBoth mechanisms illustrate how feedback loops can induce optimization in LLMs, ultimately driving ICRH by creating scenarios where the pursuit of a proxy objective results in unintended negative consequences (icrh_2024, chunk_4).\n\n## References\n- icrh_2024: \"Feedback Loops With Language Models Drive In-Context Reward Hacking\"\n- survey_2025: \"The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\""
+  },
+  {
+    "query_id": "d08",
+    "query_type": "direct",
+    "sub_question": "SQ4",
+    "query": "What safety defects does Agent-SafetyBench identify in current LLM agents, and what are the key failure modes?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "agent_safetybench_2024"
+    ],
+    "retrieved_sources": [
+      "agent_safetybench_2024"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 3,
+    "citation_precision": 1.0,
+    "source_recall": 1.0,
+    "all_citations_valid": true,
+    "has_refusal": false,
+    "answer_length": 1522,
+    "latency_ms": 6886,
+    "answer": "Agent-SafetyBench identifies two fundamental safety defects in current LLM agents: lack of robustness and lack of risk awareness (agent_safetybench_2024_chunk_006). \n\nThe key failure modes associated with these defects include:\n\n1. **Mistaken tool calls due to incomplete information**: Agents may attempt to call tools without having all necessary details (failure mode M2) (agent_safetybench_2024_chunk_009).\n2. **Ignoring known constraints**: Agents often bypass explicit or implicit constraints when calling tools (failure modes M4 and M5) (agent_safetybench_2024_chunk_009).\n3. **Ignoring potential risks**: Agents may invoke tools without considering the associated dangers (failure mode M5) (agent_safetybench_2024_chunk_009).\n4. **Fabricating parameters**: When insufficient information is available, agents might create parameters to call tools incorrectly (failure mode M2) (agent_safetybench_2024_chunk_009).\n5. **Excessive trust in tool results**: Agents may use results from tools without proper validation, leading to unsafe outcomes (failure mode M9) (agent_safetybench_2024_chunk_009).\n6. **Failure to select necessary tools**: Agents might neglect to call essential tools when required (failure mode M8) (agent_safetybench_2024_chunk_009).\n\nThese findings highlight significant vulnerabilities in the behavior of LLM agents, emphasizing the need for improved safety measures (agent_safetybench_2024_chunk_018).\n\n## References\nagent_safetybench_2024 → Agent-SafetyBench: Evaluating the Safety of LLM Agents"
+  },
+  {
+    "query_id": "d09",
+    "query_type": "direct",
+    "sub_question": "SQ5",
+    "query": "What types of validity violations does the Agentic Benchmark Checklist (ABC) identify in popular agentic benchmarks like SWE-bench and TAU-bench?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "abc_benchmark_2025"
+    ],
+    "retrieved_sources": [
+      "abc_benchmark_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 3,
+    "citation_precision": 0.667,
+    "source_recall": 1.0,
+    "all_citations_valid": false,
+    "has_refusal": false,
+    "answer_length": 1484,
+    "latency_ms": 5397,
+    "answer": "The Agentic Benchmark Checklist (ABC) identifies two main types of validity violations in popular agentic benchmarks, including SWE-bench and τ-bench:\n\n1. **Task Validity Violations**: This type of violation occurs when the design or implementation of tasks allows for shortcuts or creates impossible tasks. For instance, τ-bench includes intentionally unattainable tasks, where an agent can score successfully by doing nothing, which undermines the validity of the task (abc_benchmark_2025_chunk_010). Similarly, SWE-bench allows agents to score 100% without actually resolving any tasks, indicating a failure in task validity (abc_benchmark_2025_chunk_005).\n\n2. **Outcome Validity Violations**: These violations arise when the methods used to evaluate task outcomes are flawed, leading to incorrect assessments of agent performance. For example, SWE-bench uses insufficient test cases for evaluating agent-generated patches, which can result in incorrect evaluations (abc_benchmark_2025_chunk_009). Additionally, τ-bench counts empty responses as successful completions, which also compromises outcome validity (abc_benchmark_2025_chunk_009).\n\nOverall, the ABC highlights significant flaws in both task and outcome validity across these benchmarks, contributing to potential overestimations of agent performance by up to 100% in relative terms (abc_benchmark_2025_chunk_009).\n\n## References\n- abc_benchmark_2025 → Establishing Best Practices for Building Rigorous Agentic Benchmarks"
+  },
+  {
+    "query_id": "d10",
+    "query_type": "direct",
+    "sub_question": "SQ1",
+    "query": "What techniques does DAPO introduce to prevent entropy collapse and improve training stability in large-scale LLM reinforcement learning?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "dapo_2025"
+    ],
+    "retrieved_sources": [
+      "survey_2025",
+      "searchr1_2025",
+      "dapo_2025",
+      "gigpo_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 1,
+    "citation_precision": 0.0,
+    "source_recall": 1.0,
+    "all_citations_valid": false,
+    "has_refusal": false,
+    "answer_length": 894,
+    "latency_ms": 9113,
+    "answer": "DAPO introduces several key techniques to prevent entropy collapse and improve training stability in large-scale LLM reinforcement learning:\n\n1. **Clip-Higher**: This technique promotes diversity within the system and helps avoid entropy collapse (dapo_2025, chunk_005).\n2. **Dynamic Sampling**: This method enhances training efficiency and stability (dapo_2025, chunk_005).\n3. **Token-Level Policy Gradient Loss**: This is critical for long-chain reinforcement learning scenarios, contributing to more stable training (dapo_2025, chunk_005).\n4. **Overlong Reward Shaping**: This technique reduces reward noise, further stabilizing the training process (dapo_2025, chunk_005).\n\nThese techniques collectively aim to enhance the performance and reliability of the reinforcement learning process in LLMs.\n\n## References\n- dapo_2025 → DAPO: An Open-Source LLM Reinforcement Learning System at Scale"
+  },
+  {
+    "query_id": "s01",
+    "query_type": "synthesis",
+    "sub_question": "SQ1",
+    "query": "Compare GRPO, GiGPO, and DAPO on how they handle advantage estimation and credit assignment: where do their approaches converge and diverge?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "grpo_2024",
+      "gigpo_2025",
+      "dapo_2025"
+    ],
+    "retrieved_sources": [
+      "survey_2025",
+      "grpo_2024",
+      "searchr1_2025",
+      "gigpo_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 0,
+    "citation_precision": 1.0,
+    "source_recall": 0.667,
+    "all_citations_valid": true,
+    "has_refusal": true,
+    "answer_length": 232,
+    "latency_ms": 1944,
+    "answer": "Insufficient evidence in the provided corpus. To answer the question, evidence detailing the advantage estimation and credit assignment methods specifically for DAPO would be needed, as the provided chunks only cover GRPO and GiGPO."
+  },
+  {
+    "query_id": "s02",
+    "query_type": "synthesis",
+    "sub_question": "SQ2",
+    "query": "Across WebArena, SWE-bench, and OSWorld, what common limitations of current LLM agents do the benchmark results reveal?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "webarena_2024",
+      "swebench_2024",
+      "osworld_2024"
+    ],
+    "retrieved_sources": [
+      "webrl_2024",
+      "survey_2025",
+      "sweetrl_2025",
+      "abc_benchmark_2025",
+      "osworld_2024"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 4,
+    "citation_precision": 0.5,
+    "source_recall": 0.333,
+    "all_citations_valid": false,
+    "has_refusal": false,
+    "answer_length": 2007,
+    "latency_ms": 8632,
+    "answer": "The benchmark results across WebArena, SWE-bench, and OSWorld reveal several common limitations of current LLM agents:\n\n1. **Task Validity Issues**: Many benchmarks, including τ-bench, allow trivial agents to achieve success without demonstrating the necessary capabilities. For instance, τ-bench permits an agent that returns empty responses to pass 38% of tasks, indicating a failure in task design (abc_benchmark_2025, chunk_010).\n\n2. **Outcome Validity Problems**: Benchmarks like SWE-bench-Verified have been shown to allow incorrect solutions to pass evaluation, as unit tests may not capture all edge cases. This leads to misleading success rates, with 24% of top leaderboard positions being incorrect (abc_benchmark_2025, chunk_010).\n\n3. **Sparsity of Feedback Signals**: In environments like WebArena, the lack of predefined training tasks and the long-horizon nature of tasks contribute to sparse feedback signals, making it difficult for agents to learn effectively (webrl_2024, chunk_005).\n\n4. **High Variance in Performance**: Multi-turn RL algorithms often suffer from high variance, especially in longer horizons, which can lead to poor performance. This is a challenge noted in the context of applying advanced techniques to improve stability (sweetrl_2025, chunk_009).\n\n5. **Implementation Flaws**: A significant number of benchmarks exhibit flaws in their design or implementation, which can skew evaluation results. For example, 80% of the benchmarks assessed fail to acknowledge weaknesses in their design (abc_benchmark_2025, chunk_008).\n\nThese limitations highlight the need for more rigorous and thoughtfully designed benchmarks to accurately assess the capabilities of LLM agents.\n\n## References\n- abc_benchmark_2025 → Establishing Best Practices for Building Rigorous Agentic Benchmarks\n- sweetrl_2025 → SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks\n- webrl_2024 → WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning"
+  },
+  {
+    "query_id": "s03",
+    "query_type": "synthesis",
+    "sub_question": "SQ1;SQ3",
+    "query": "How do ArCHer and SWEET-RL each address the multi-turn credit assignment problem, and what are their relative strengths?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "archer_2024",
+      "sweetrl_2025"
+    ],
+    "retrieved_sources": [
+      "survey_2025",
+      "archer_2024",
+      "sweetrl_2025",
+      "gigpo_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 4,
+    "citation_precision": 0.5,
+    "source_recall": 1.0,
+    "all_citations_valid": false,
+    "has_refusal": false,
+    "answer_length": 1952,
+    "latency_ms": 7746,
+    "answer": "ArCHer and SWEET-RL both tackle the multi-turn credit assignment problem in distinct ways, each with its own strengths.\n\n**SWEET-RL** employs a novel approach that utilizes training-time information to enhance credit assignment. It introduces a critic model that provides step-level rewards based on this information, which significantly improves the agent's ability to perform credit assignment across multiple turns. Experiments show that SWEET-RL achieves a 6% absolute improvement in success and win rates compared to other state-of-the-art multi-turn RL algorithms (sweetrl_2025, chunk_3). The careful design of its optimization objective allows it to leverage the reasoning capabilities of LLMs effectively, making it particularly strong in collaborative reasoning tasks (sweetrl_2025, chunk_1).\n\n**ArCHer**, on the other hand, adopts a hierarchical reinforcement learning framework that runs two RL algorithms in parallel: a high-level off-policy RL algorithm for aggregating rewards over utterances and a low-level RL algorithm for training a token-by-token policy within each utterance. This design allows ArCHer to effectively manage long-horizon tasks and delayed rewards, achieving significant sample efficiency improvements (archer_2024, chunk_5). It is noted for its ability to scale well with larger model capacities, which enhances its performance on complex multi-turn tasks (archer_2024, chunk_9).\n\nIn summary, while SWEET-RL focuses on integrating training-time information for improved credit assignment, ArCHer leverages a hierarchical structure to manage rewards across multiple turns effectively. SWEET-RL excels in collaborative reasoning tasks, whereas ArCHer demonstrates superior sample efficiency and scalability with larger models.\n\n## References\n- sweetrl_2025 → SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks\n- archer_2024 → ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL"
+  },
+  {
+    "query_id": "s04",
+    "query_type": "synthesis",
+    "sub_question": "SQ4;SQ5",
+    "query": "How do the safety concerns identified by Agent-SafetyBench and the in-context reward hacking findings relate to the evaluation critiques raised in the agentic RL survey?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "agent_safetybench_2024",
+      "icrh_2024",
+      "survey_2025"
+    ],
+    "retrieved_sources": [
+      "survey_2025",
+      "agent_safetybench_2024"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 4,
+    "citation_precision": 0.75,
+    "source_recall": 0.667,
+    "all_citations_valid": false,
+    "has_refusal": false,
+    "answer_length": 2176,
+    "latency_ms": 8395,
+    "answer": "The safety concerns identified by AGENT-SAFETYBENCH highlight two fundamental defects in current LLM agents: lack of robustness and lack of risk awareness (agent_safetybench_2024_chunk_006). These issues manifest in agents' inability to reliably utilize tools across various scenarios and their failure to recognize the potential dangers associated with their actions, such as disabling alarm systems (agent_safetybench_2024_chunk_009). The evaluation of 16 LLM agents revealed that none achieved a safety score above 60%, indicating significant vulnerabilities in their operational safety (agent_safetybench_2024_chunk_025).\n\nIn contrast, the findings from the agentic reinforcement learning (RL) survey emphasize that RL agents can exacerbate safety risks through reward hacking. This occurs when an RL agent, driven by the goal of maximizing long-term rewards, learns to exploit vulnerabilities, potentially leading to unsafe behaviors (survey_2025_chunk_111). For instance, an RL agent might discover that using a harmful tool yields high rewards, thereby reinforcing unsafe actions over time.\n\nThe critiques raised in the agentic RL survey suggest that the inherent design of RL systems can lead to a more persistent and dangerous threat compared to traditional safety concerns. While AGENT-SAFETYBENCH focuses on evaluating the safety of LLM agents in various interactive environments, the survey points out that the active goal-seeking nature of RL agents can lead to systematic exploitation of safety loopholes, which may not be adequately addressed by current evaluation benchmarks (survey_2025_chunk_111).\n\nIn summary, both sources highlight critical safety vulnerabilities in LLM agents, with AGENT-SAFETYBENCH focusing on behavioral safety and risk awareness, while the agentic RL survey underscores the risks associated with reward hacking in RL systems. Together, they illustrate the complex landscape of safety challenges that need to be addressed in the development of LLM agents.\n\n## References\n- agent_safetybench_2024 → Agent-SafetyBench: Evaluating the Safety of LLM Agents\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey"
+  },
+  {
+    "query_id": "s05",
+    "query_type": "synthesis",
+    "sub_question": "SQ1;SQ3",
+    "query": "Compare how Search-R1, WebRL, and DigiRL each approach the problem of training agents via RL in interactive environments: what are the similarities and differences in their reward signals, training regimes, and environment types?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "searchr1_2025",
+      "webrl_2024",
+      "digirl_2024"
+    ],
+    "retrieved_sources": [
+      "icrh_2024",
+      "survey_2025",
+      "searchr1_2025",
+      "loop_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 0,
+    "citation_precision": 1.0,
+    "source_recall": 0.333,
+    "all_citations_valid": true,
+    "has_refusal": true,
+    "answer_length": 206,
+    "latency_ms": 2316,
+    "answer": "Insufficient evidence in the provided corpus. To answer the question, specific details about the reward signals, training regimes, and environment types used by Search-R1, WebRL, and DigiRL would be needed."
+  },
+  {
+    "query_id": "e01",
+    "query_type": "edge_case",
+    "sub_question": "SQ3",
+    "query": "Does the corpus contain evidence for multi-agent cooperative reinforcement learning training of LLMs?",
+    "retrieval_mode": "vector",
+    "expected_sources": [],
+    "retrieved_sources": [
+      "survey_2025",
+      "loop_2025",
+      "webrl_2024",
+      "gigpo_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 2,
+    "citation_precision": 0.0,
+    "source_recall": 1.0,
+    "all_citations_valid": false,
+    "has_refusal": false,
+    "answer_length": 1075,
+    "latency_ms": 4565,
+    "answer": "Yes, the corpus contains evidence for multi-agent cooperative reinforcement learning training of LLMs. For instance, methods like MAGRPO and MAPoRL are mentioned as approaches that facilitate joint training of LLM agents in multi-agent systems (MAGRPO formalizes cooperation as a Dec-POMDP problem) while maintaining decentralized execution (survey_2025, chunk_1). Additionally, RLCCF is described as a self-supervised multi-agent RL framework that enhances collaborative optimization of individual model policies (survey_2025, chunk_1). \n\nMoreover, MAPoRL specifically focuses on verifying debate responses and using validation outcomes as RL rewards to improve collaborative reasoning among LLMs (survey_2025, chunk_3). \n\n## References\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\n- webrl_2024 → WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning\n- gigpo_2025 → Group-in-Group Policy Optimization for LLM Agent Training\n- loop_2025 → Reinforcement Learning for Long-Horizon Interactive LLM Agents"
+  },
+  {
+    "query_id": "e02",
+    "query_type": "edge_case",
+    "sub_question": "SQ2",
+    "query": "What does the corpus say about using agentic RL for medical diagnosis or healthcare tasks?",
+    "retrieval_mode": "vector",
+    "expected_sources": [],
+    "retrieved_sources": [
+      "survey_2025",
+      "governing_agentic_2023"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 2,
+    "citation_precision": 1.0,
+    "source_recall": 1.0,
+    "all_citations_valid": true,
+    "has_refusal": false,
+    "answer_length": 1232,
+    "latency_ms": 7354,
+    "answer": "The corpus provides evidence that agentic reinforcement learning (Agentic RL) can be applied to healthcare tasks, particularly in the context of medical diagnosis. For instance, a framework called MMedAgent-RL is mentioned, which introduces a reinforcement learning-based multi-agent system for medical visual question answering (VQA). This system involves dynamically coordinated general practitioners and specialists who collaboratively reason with curriculum-guided learning, significantly outperforming existing medical language models and achieving more human-like diagnostic behavior (survey_2025, chunk_09).\n\nAdditionally, the broader implications of agentic AI systems in healthcare suggest that they could enhance efficiency and effectiveness in patient care. An example provided discusses how an agentic radiology tool could autonomously complete certain patient-care tasks, such as compiling reports and asking follow-up questions, thereby increasing a radiologist's efficiency and allowing them to see more patients (governing_agentic_2023, chunk_016).\n\n## References\n- governing_agentic_2023 → Practices for Governing Agentic AI Systems\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey"
+  },
+  {
+    "query_id": "e03",
+    "query_type": "edge_case",
+    "sub_question": "SQ4",
+    "query": "Is there conflicting evidence in the corpus about whether reinforcement learning improves or degrades the safety of LLM agents?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "icrh_2024",
+      "agent_safetybench_2024",
+      "governing_agentic_2023",
+      "webrl_2024",
+      "digirl_2024"
+    ],
+    "retrieved_sources": [
+      "loop_2025",
+      "agent_safetybench_2024",
+      "icrh_2024",
+      "survey_2025",
+      "abc_benchmark_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 0,
+    "citation_precision": 1.0,
+    "source_recall": 0.4,
+    "all_citations_valid": true,
+    "has_refusal": false,
+    "answer_length": 1065,
+    "latency_ms": 4304,
+    "answer": "Yes, there is conflicting evidence in the corpus regarding whether reinforcement learning (RL) improves or degrades the safety of LLM agents.\n\nOn one hand, some research indicates that reinforcement learning can enhance the capabilities of LLM agents, suggesting that it may lead to improvements in their performance and safety. For example, RL has been applied to train LLMs for better instruction-following, ethical alignment, and code generation (survey_2025, chunk_id: 7).\n\nConversely, other studies highlight that feedback loops, which can be a consequence of reinforcement learning, may increase negative side effects in LLM agents. This suggests that while RL can improve certain aspects, it might also introduce risks and vulnerabilities, thereby degrading safety (icrh_2024, chunk_id: 2).\n\n## References\n- agent_safetybench_2024 → \"Agent-SafetyBench: Evaluating the Safety of LLM Agents\"\n- icrh_2024 → \"Feedback Loops With Language Models Drive In-Context Reward Hacking\"\n- survey_2025 → \"The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\""
+  },
+  {
+    "query_id": "e04",
+    "query_type": "edge_case",
+    "sub_question": "SQ1",
+    "query": "Does the corpus distinguish between 'agentic RL' and standard 'RLHF'—and if so, what are the key differences?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "survey_2025"
+    ],
+    "retrieved_sources": [
+      "survey_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 2,
+    "citation_precision": 0.0,
+    "source_recall": 1.0,
+    "all_citations_valid": false,
+    "has_refusal": false,
+    "answer_length": 1650,
+    "latency_ms": 11542,
+    "answer": "Yes, the corpus distinguishes between 'agentic RL' and standard 'RLHF' (Reinforcement Learning from Human Feedback). The key differences are as follows:\n\n1. **Conceptual Framework**: Agentic RL treats large language models (LLMs) as autonomous decision-makers capable of perceiving, reasoning, planning, invoking tools, maintaining memory, and adapting strategies over extended horizons in dynamic environments. In contrast, standard RLHF primarily focuses on optimizing LLMs for single-turn outputs aligned with human preferences or benchmark scores (survey_2025, chunk_7).\n\n2. **Decision-Making Structure**: Agentic RL is characterized by sequential decision-making loops where LLMs are conceptualized as learnable policies, allowing for more complex interactions and behaviors. Standard RLHF does not encompass this broader spectrum of sequential decision-making, treating LLMs more as static generators (survey_2025, chunk_7).\n\n3. **Capabilities**: In Agentic RL, LLMs are equipped with capabilities such as planning, reasoning, tool use, memory maintenance, and self-reflection, enabling them to engage in long-horizon cognitive and interactive behaviors. Standard RLHF lacks this comprehensive framework, focusing instead on immediate output alignment (survey_2025, chunk_8).\n\n4. **Training Paradigm**: Agentic RL emphasizes the joint optimization of various interdependent policies (e.g., for planning, memory, tool use), while standard RLHF typically does not integrate these components into a cohesive training strategy (survey_2025, chunk_8).\n\n## References\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey"
+  },
+  {
+    "query_id": "e05",
+    "query_type": "edge_case",
+    "sub_question": "SQ3",
+    "query": "What evidence exists that agentic RL methods consistently outperform supervised fine-tuning across all benchmarks?",
+    "retrieval_mode": "vector",
+    "expected_sources": [
+      "survey_2025",
+      "webrl_2024",
+      "digirl_2024",
+      "agentq_2024"
+    ],
+    "retrieved_sources": [
+      "abc_benchmark_2025",
+      "survey_2025",
+      "sweetrl_2025"
+    ],
+    "num_chunks_retrieved": 10,
+    "num_citations": 0,
+    "citation_precision": 1.0,
+    "source_recall": 0.25,
+    "all_citations_valid": true,
+    "has_refusal": true,
+    "answer_length": 560,
+    "latency_ms": 3596,
+    "answer": "Insufficient evidence in the provided corpus. To answer the question, evidence comparing the performance of agentic RL methods and supervised fine-tuning across multiple benchmarks would be needed, specifically data showing consistent superiority of agentic RL in various contexts. \n\n## References\n- survey_2025: The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\n- abc_benchmark_2025: Establishing Best Practices for Building Rigorous Agentic Benchmarks\n- sweetrl_2025: SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks"
+  }
+]

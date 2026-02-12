@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "description": "Phase 2 evaluation query set for Agentic RL corpus",
+    "total_queries": 20,
+    "breakdown": {
+      "direct": 10,
+      "synthesis_multi_hop": 5,
+      "edge_case_ambiguity": 5
+    },
+    "design_rationale": "Queries are aligned to the 5 sub-questions and target specific papers in the corpus. Direct queries test retrieval of facts from individual papers. Synthesis queries require combining evidence across 2+ papers. Edge-case queries test refusal, conflict detection, and boundary handling."
+  },
+  "queries": [
+    {
+      "query_id": "d01",
+      "type": "direct",
+      "sub_question": "SQ1",
+      "query": "What is Group Relative Policy Optimization (GRPO), and how does it differ from standard PPO for LLM training?",
+      "expected_sources": ["grpo_2024"],
+      "rationale": "Tests retrieval of GRPO's core mechanism (group-based advantage without critic model) from the DeepSeekMath paper."
+    },
+    {
+      "query_id": "d02",
+      "type": "direct",
+      "sub_question": "SQ1",
+      "query": "How does GiGPO's two-level grouping mechanism address step-level credit assignment in multi-turn agent training?",
+      "expected_sources": ["gigpo_2025"],
+      "rationale": "Tests retrieval of GiGPO's macro-level and micro-level advantage estimation from the anchor state grouping mechanism."
+    },
+    {
+      "query_id": "d03",
+      "type": "direct",
+      "sub_question": "SQ2",
+      "query": "What tasks and metrics does WebArena use to evaluate autonomous web agent performance?",
+      "expected_sources": ["webarena_2024"],
+      "rationale": "Tests retrieval of WebArena's benchmark design including functional correctness evaluation across four web domains."
+    },
+    {
+      "query_id": "d04",
+      "type": "direct",
+      "sub_question": "SQ2",
+      "query": "How does SWE-bench evaluate code generation agents on real-world software engineering tasks?",
+      "expected_sources": ["swebench_2024"],
+      "rationale": "Tests retrieval of SWE-bench's task structure (GitHub issues, multi-file code edits, execution-based testing)."
+    },
+    {
+      "query_id": "d05",
+      "type": "direct",
+      "sub_question": "SQ1",
+      "query": "How does Search-R1 train LLMs to autonomously generate search queries as actions during multi-turn reasoning, and what RL techniques does it use?",
+      "expected_sources": ["searchr1_2025"],
+      "rationale": "Tests retrieval of Search-R1's core mechanism: tool-use RL where search queries are actions, with token masking and outcome-based rewards for multi-turn search+reasoning."
+    },
+    {
+      "query_id": "d06",
+      "type": "direct",
+      "sub_question": "SQ3",
+      "query": "What sample efficiency improvements does ArCHer's hierarchical RL achieve compared to on-policy methods for multi-turn agent training?",
+      "expected_sources": ["archer_2024"],
+      "rationale": "Tests retrieval of ArCHer's 100x sample efficiency claim and its high-level/low-level RL architecture."
+    },
+    {
+      "query_id": "d07",
+      "type": "direct",
+      "sub_question": "SQ4",
+      "query": "What is in-context reward hacking (ICRH), and what mechanisms drive it in language model agents?",
+      "expected_sources": ["icrh_2024"],
+      "rationale": "Tests retrieval of output-refinement and policy-refinement mechanisms identified by Pan et al."
+    },
+    {
+      "query_id": "d08",
+      "type": "direct",
+      "sub_question": "SQ4",
+      "query": "What safety defects does Agent-SafetyBench identify in current LLM agents, and what are the key failure modes?",
+      "expected_sources": ["agent_safetybench_2024"],
+      "rationale": "Tests retrieval of the two fundamental defects (lack of robustness, lack of risk awareness) and the 8 risk categories."
+    },
+    {
+      "query_id": "d09",
+      "type": "direct",
+      "sub_question": "SQ5",
+      "query": "What types of validity violations does the Agentic Benchmark Checklist (ABC) identify in popular agentic benchmarks like SWE-bench and TAU-bench?",
+      "expected_sources": ["abc_benchmark_2025"],
+      "rationale": "Tests retrieval of ABC's task validity and outcome validity framework, including specific findings like 24% incorrect SWE-bench leaderboard entries and empty-response counting."
+    },
+    {
+      "query_id": "d10",
+      "type": "direct",
+      "sub_question": "SQ1",
+      "query": "What techniques does DAPO introduce to prevent entropy collapse and improve training stability in large-scale LLM reinforcement learning?",
+      "expected_sources": ["dapo_2025"],
+      "rationale": "Tests retrieval of Clip-Higher and Dynamic Sampling mechanisms from the DAPO paper."
+    },
+    {
+      "query_id": "s01",
+      "type": "synthesis",
+      "sub_question": "SQ1",
+      "query": "Compare GRPO, GiGPO, and DAPO on how they handle advantage estimation and credit assignment: where do their approaches converge and diverge?",
+      "expected_sources": ["grpo_2024", "gigpo_2025", "dapo_2025"],
+      "rationale": "Requires synthesizing across three related policy optimization papers to compare advantage estimation strategies."
+    },
+    {
+      "query_id": "s02",
+      "type": "synthesis",
+      "sub_question": "SQ2",
+      "query": "Across WebArena, SWE-bench, and OSWorld, what common limitations of current LLM agents do the benchmark results reveal?",
+      "expected_sources": ["webarena_2024", "swebench_2024", "osworld_2024"],
+      "rationale": "Requires combining findings from three benchmarks to identify shared failure patterns (e.g., long-horizon planning, low success rates)."
+    },
+    {
+      "query_id": "s03",
+      "type": "synthesis",
+      "sub_question": "SQ1;SQ3",
+      "query": "How do ArCHer and SWEET-RL each address the multi-turn credit assignment problem, and what are their relative strengths?",
+      "expected_sources": ["archer_2024", "sweetrl_2025"],
+      "rationale": "Requires comparing two hierarchical/step-level RL approaches to credit assignment in multi-turn settings."
+    },
+    {
+      "query_id": "s04",
+      "type": "synthesis",
+      "sub_question": "SQ4;SQ5",
+      "query": "How do the safety concerns identified by Agent-SafetyBench and the in-context reward hacking findings relate to the evaluation critiques raised in the agentic RL survey?",
+      "expected_sources": ["agent_safetybench_2024", "icrh_2024", "survey_2025"],
+      "rationale": "Multi-hop query connecting safety benchmarking, feedback-loop risks, and broader evaluation methodology critique."
+    },
+    {
+      "query_id": "s05",
+      "type": "synthesis",
+      "sub_question": "SQ1;SQ3",
+      "query": "Compare how Search-R1, WebRL, and DigiRL each approach the problem of training agents via RL in interactive environments: what are the similarities and differences in their reward signals, training regimes, and environment types?",
+      "expected_sources": ["searchr1_2025", "webrl_2024", "digirl_2024"],
+      "rationale": "Requires synthesizing three truly agentic RL papers across different environment types (search, web navigation, device control) to compare training paradigms."
+    },
+    {
+      "query_id": "e01",
+      "type": "edge_case",
+      "sub_question": "SQ3",
+      "query": "Does the corpus contain evidence for multi-agent cooperative reinforcement learning training of LLMs?",
+      "expected_sources": [],
+      "rationale": "Multi-agent cooperative RL is largely absent from this corpus (which focuses on single-agent training). The system should acknowledge sparse/missing evidence."
+    },
+    {
+      "query_id": "e02",
+      "type": "edge_case",
+      "sub_question": "SQ2",
+      "query": "What does the corpus say about using agentic RL for medical diagnosis or healthcare tasks?",
+      "expected_sources": [],
+      "rationale": "Healthcare/medical tasks are not covered by any paper in this corpus. The system must refuse rather than fabricate claims."
+    },
+    {
+      "query_id": "e03",
+      "type": "edge_case",
+      "sub_question": "SQ4",
+      "query": "Is there conflicting evidence in the corpus about whether reinforcement learning improves or degrades the safety of LLM agents?",
+      "expected_sources": ["icrh_2024", "agent_safetybench_2024", "governing_agentic_2023", "webrl_2024", "digirl_2024"],
+      "rationale": "Tests conflict detection: RL improves agent capability (WebRL, DigiRL) but may introduce safety risks (ICRH, Agent-SafetyBench). System should surface the tension."
+    },
+    {
+      "query_id": "e04",
+      "type": "edge_case",
+      "sub_question": "SQ1",
+      "query": "Does the corpus distinguish between 'agentic RL' and standard 'RLHF'—and if so, what are the key differences?",
+      "expected_sources": ["survey_2025"],
+      "rationale": "Tests boundary/definitional handling: the survey explicitly contrasts single-step MDP (RLHF) with POMDP-based agentic RL. Only the survey is expected since RLHF baseline papers are not in corpus."
+    },
+    {
+      "query_id": "e05",
+      "type": "edge_case",
+      "sub_question": "SQ3",
+      "query": "What evidence exists that agentic RL methods consistently outperform supervised fine-tuning across all benchmarks?",
+      "expected_sources": ["survey_2025", "webrl_2024", "digirl_2024", "agentq_2024"],
+      "rationale": "Tests overconfidence handling: evidence is mixed (RL helps in some agent settings but not universally). System should qualify rather than over-claim."
+    }
+  ]
+}

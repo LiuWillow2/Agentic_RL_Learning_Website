@@ -1,0 +1,62 @@
+{
+  "timestamp": "20260212_183544",
+  "summaries": {
+    "vector": {
+      "mode": "vector",
+      "total_queries": 20,
+      "avg_citation_precision": 0.721,
+      "avg_source_recall": 0.832,
+      "all_citations_valid_pct": 0.55,
+      "refusal_accuracy": 0.0,
+      "avg_latency_ms": 7782.0,
+      "by_query_type": {
+        "direct": {
+          "count": 10,
+          "avg_citation_precision": 0.767,
+          "avg_source_recall": 1.0
+        },
+        "synthesis": {
+          "count": 5,
+          "avg_citation_precision": 0.75,
+          "avg_source_recall": 0.6
+        },
+        "edge_case": {
+          "count": 5,
+          "avg_citation_precision": 0.6,
+          "avg_source_recall": 0.73
+        }
+      }
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "total_queries": 20,
+      "avg_citation_precision": 0.806,
+      "avg_source_recall": 0.866,
+      "all_citations_valid_pct": 0.6,
+      "refusal_accuracy": 0.5,
+      "avg_latency_ms": 6946.0,
+      "by_query_type": {
+        "direct": {
+          "count": 10,
+          "avg_citation_precision": 0.745,
+          "avg_source_recall": 1.0
+        },
+        "synthesis": {
+          "count": 5,
+          "avg_citation_precision": 0.933,
+          "avg_source_recall": 0.733
+        },
+        "edge_case": {
+          "count": 5,
+          "avg_citation_precision": 0.8,
+          "avg_source_recall": 0.73
+        }
+      }
+    }
+  },
+  "improvement": {
+    "avg_citation_precision": "+11.8%",
+    "avg_source_recall": "+4.1%",
+    "all_citations_valid_pct": "+9.1%"
+  }
+}

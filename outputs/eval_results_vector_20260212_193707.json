@@ -1,0 +1,3416 @@
+[
+  {
+    "query_id": "d01",
+    "query_type": "direct",
+    "sub_question": "SQ1",
+    "question": "What is Group Relative Policy Optimization (GRPO), and how does it differ from standard PPO for LLM training?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "searchr1_2025_chunk_013",
+        "source_id": "searchr1_2025",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_020",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_017",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_038",
+        "source_id": "searchr1_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_042",
+        "source_id": "searchr1_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_026",
+        "source_id": "searchr1_2025",
+        "section": "Analysis"
+      },
+      {
+        "chunk_id": "grpo_2024_chunk_033",
+        "source_id": "grpo_2024",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "dapo_2025_chunk_005",
+        "source_id": "dapo_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "loop_2025_chunk_011",
+        "source_id": "loop_2025",
+        "section": "3. Preliminaries"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_011",
+        "source_id": "gigpo_2025",
+        "section": "Preliminaries"
+      }
+    ],
+    "retrieved_sources": [
+      "loop_2025",
+      "grpo_2024",
+      "searchr1_2025",
+      "gigpo_2025",
+      "dapo_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "grpo_2024"
+    ],
+    "answer": "Group Relative Policy Optimization (GRPO) is a reinforcement learning approach designed for training large language models (LLMs) that eliminates the need for a separate value function (critic) by estimating advantages in a group-relative manner. In GRPO, a group of responses is sampled from the old policy, and the advantage of each response is calculated based on the relative rewards of the outputs within that group. This method allows for a more efficient computation of advantages and avoids the complexities associated with a learned value function (searchr1_2025, chunk_id: 013; grpo_2024, chunk_id: 033).\n\nIn contrast, Proximal Policy Optimization (PPO) relies on a separate value function, which requires an initial warm-up phase before effective policy updates can be made. PPO is noted for providing more stable training behavior, while GRPO may encounter reward collapse over extended training steps. Despite these differences, both methods achieve comparable final reward performance, indicating that they are effective for optimizing LLM training (searchr1_2025, chunk_id: 038; searchr1_2025, chunk_id: 042).\n\n## References\n- searchr1_2025 → \"Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning\"\n- grpo_2024 → \"DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models\"",
+    "claim_units": [
+      {
+        "claim_text": "This method allows for a more efficient computation of advantages and avoids the complexities associated with a learned value function",
+        "citation_raw": "(searchr1_2025, chunk_id: 013; grpo_2024, chunk_id: 033)",
+        "chunk_ids": [
+          "grpo_2024_chunk_033"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "This method allows for a more efficient computation of advantages and avoids the complexities associated with a learned value function",
+        "citation_raw": "(searchr1_2025, chunk_id: 013; grpo_2024, chunk_id: 033)",
+        "chunk_ids": [
+          "grpo_2024_chunk_033"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The evidence chunk mentions that GRPO calculates advantages based on relative rewards and avoids complicating the calculation of advantages by directly adding the KL divergence to the loss. However, it does not explicitly state that this leads to a more efficient computation of advantages or that it avoids complexities associated with a learned value function.",
+            "score": 0.5,
+            "chunk_id": "grpo_2024_chunk_033",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.5,
+    "citation_alignment_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "num_claims": 1,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 1.0,
+    "keyword_refusal": false,
+    "answer_length": 1349,
+    "latency_ms": 7457
+  },
+  {
+    "query_id": "d02",
+    "query_type": "direct",
+    "sub_question": "SQ1",
+    "question": "How does GiGPO's two-level grouping mechanism address step-level credit assignment in multi-turn agent training?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "gigpo_2025_chunk_009",
+        "source_id": "gigpo_2025",
+        "section": "Preliminaries"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_010",
+        "source_id": "gigpo_2025",
+        "section": "Preliminaries"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_033",
+        "source_id": "gigpo_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_031",
+        "source_id": "gigpo_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_004",
+        "source_id": "gigpo_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_014",
+        "source_id": "gigpo_2025",
+        "section": "Preliminaries"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_019",
+        "source_id": "sweetrl_2025",
+        "section": "Experiments"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_028",
+        "source_id": "survey_2025",
+        "section": "model"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_011",
+        "source_id": "gigpo_2025",
+        "section": "Preliminaries"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_003",
+        "source_id": "sweetrl_2025",
+        "section": "Introduction"
+      }
+    ],
+    "retrieved_sources": [
+      "sweetrl_2025",
+      "gigpo_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "gigpo_2025"
+    ],
+    "answer": "GiGPO's two-level grouping mechanism addresses step-level credit assignment in multi-turn agent training by introducing a hierarchical structure that combines both episode-level and step-level groupings. This approach allows for fine-grained feedback on individual actions while maintaining the efficiency and stability of group-based reinforcement learning.\n\n1. **Episode-Level Grouping**: GiGPO first samples a group of complete trajectories under identical tasks and initial environment states. It computes macro relative advantages based on total returns, which captures the overall effectiveness of each trajectory (gigpo_2025_chunk_010, gigpo_2025_chunk_009).\n\n2. **Step-Level Grouping**: In addition to episode-level grouping, GiGPO dynamically constructs step-level groups by retroactively aggregating actions that encounter the same environment states across different trajectories. This allows for localized credit assignment, enabling the algorithm to determine which actions outperform their peers within the same state (gigpo_2025_chunk_010, gigpo_2025_chunk_004). \n\nThis two-dimensional grouping mechanism effectively addresses the challenge of credit assignment in long-horizon tasks, where the impact of individual actions may only manifest later in the trajectory. By leveraging repeated states across trajectories, GiGPO can provide more precise optimization signals without incurring the computational costs associated with additional rollouts (gigpo_2025_chunk_033, gigpo_2025_chunk_011).\n\n## References\n- gigpo_2025 → Group-in-Group Policy Optimization for LLM Agent Training\n- sweetrl_2025 → SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+    "claim_units": [
+      {
+        "claim_text": "It computes macro relative advantages based on total returns, which captures the overall effectiveness of each trajectory",
+        "citation_raw": "(gigpo_2025_chunk_010, gigpo_2025_chunk_009)",
+        "chunk_ids": [
+          "gigpo_2025_chunk_010",
+          "gigpo_2025_chunk_009"
+        ],
+        "chunks_resolved": [
+          true,
+          true
+        ]
+      },
+      {
+        "claim_text": "This allows for localized credit assignment, enabling the algorithm to determine which actions outperform their peers within the same state",
+        "citation_raw": "(gigpo_2025_chunk_010, gigpo_2025_chunk_004)",
+        "chunk_ids": [
+          "gigpo_2025_chunk_010",
+          "gigpo_2025_chunk_004"
+        ],
+        "chunks_resolved": [
+          true,
+          true
+        ]
+      },
+      {
+        "claim_text": "By leveraging repeated states across trajectories, GiGPO can provide more precise optimization signals without incurring the computational costs associated with additional rollouts",
+        "citation_raw": "(gigpo_2025_chunk_033, gigpo_2025_chunk_011)",
+        "chunk_ids": [
+          "gigpo_2025_chunk_033",
+          "gigpo_2025_chunk_011"
+        ],
+        "chunks_resolved": [
+          true,
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "It computes macro relative advantages based on total returns, which captures the overall effectiveness of each trajectory",
+        "citation_raw": "(gigpo_2025_chunk_010, gigpo_2025_chunk_009)",
+        "chunk_ids": [
+          "gigpo_2025_chunk_010",
+          "gigpo_2025_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The evidence chunk mentions that GiGPO computes episode relative advantages which capture the holistic effectiveness of each trajectory, but it does not explicitly state that it computes macro relative advantages based on total returns as claimed.",
+            "score": 0.5,
+            "chunk_id": "gigpo_2025_chunk_010",
+            "resolved": true
+          },
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.7,
+            "rationale": "The evidence chunk discusses how the advantage of each trajectory is estimated by normalizing its reward, which relates to credit assignment. However, it does not explicitly mention 'macro relative advantages' or 'total returns' as stated in the claim.",
+            "score": 0.5,
+            "chunk_id": "gigpo_2025_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "This allows for localized credit assignment, enabling the algorithm to determine which actions outperform their peers within the same state",
+        "citation_raw": "(gigpo_2025_chunk_010, gigpo_2025_chunk_004)",
+        "chunk_ids": [
+          "gigpo_2025_chunk_010",
+          "gigpo_2025_chunk_004"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The chunk states that 'Step relative advantages zoom in on which actions outperform their peers within the same state,' which directly supports the claim about localized credit assignment and the algorithm's ability to determine which actions are more effective.",
+            "score": 1.0,
+            "chunk_id": "gigpo_2025_chunk_010",
+            "resolved": true
+          },
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that GiGPO introduces a novel anchor state grouping mechanism for fine-grained relative advantages estimation, which allows for localized credit assignment based on actions' performance at common states. This directly supports the claim about enabling the algorithm to determine which actions outperform their peers within the same state.",
+            "score": 1.0,
+            "chunk_id": "gigpo_2025_chunk_004",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "By leveraging repeated states across trajectories, GiGPO can provide more precise optimization signals without incurring the computational costs associated with additional rollouts",
+        "citation_raw": "(gigpo_2025_chunk_033, gigpo_2025_chunk_011)",
+        "chunk_ids": [
+          "gigpo_2025_chunk_033",
+          "gigpo_2025_chunk_011"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The chunk states that GiGPO introduces a hierarchical advantage estimation that enables fine-grained per-step credit assignment, which directly supports the claim about providing precise optimization signals. Additionally, it mentions achieving this without incurring additional rollout costs, aligning with the claim's emphasis on efficiency.",
+            "score": 1.0,
+            "chunk_id": "gigpo_2025_chunk_033",
+            "resolved": true
+          },
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The evidence chunk discusses 'step relative advantages' which provide fine-grained credit assignment, aligning with the claim about optimizing signals. However, it does not explicitly mention the computational costs associated with additional rollouts, which is a key part of the claim.",
+            "score": 0.5,
+            "chunk_id": "gigpo_2025_chunk_011",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.833,
+    "citation_alignment_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "num_claims": 3,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 1.0,
+    "keyword_refusal": false,
+    "answer_length": 1770,
+    "latency_ms": 8639
+  },
+  {
+    "query_id": "d03",
+    "query_type": "direct",
+    "sub_question": "SQ2",
+    "question": "What tasks and metrics does WebArena use to evaluate autonomous web agent performance?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "webarena_2024_chunk_026",
+        "source_id": "webarena_2024",
+        "section": "CONCLUSION"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_009",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "webrl_2024_chunk_005",
+        "source_id": "webrl_2024",
+        "section": "INTRODUCTION"
+      },
+      {
+        "chunk_id": "webrl_2024_chunk_016",
+        "source_id": "webrl_2024",
+        "section": "EXPERIMENTS"
+      },
+      {
+        "chunk_id": "agentq_2024_chunk_006",
+        "source_id": "agentq_2024",
+        "section": "1. Introduction"
+      },
+      {
+        "chunk_id": "osworld_2024_chunk_023",
+        "source_id": "osworld_2024",
+        "section": "Evaluation"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_020",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "webarena_2024_chunk_017",
+        "source_id": "webarena_2024",
+        "section": "1 represents the"
+      },
+      {
+        "chunk_id": "webarena_2024_chunk_001",
+        "source_id": "webarena_2024",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "webarena_2024_chunk_012",
+        "source_id": "webarena_2024",
+        "section": "1 represents the"
+      }
+    ],
+    "retrieved_sources": [
+      "abc_benchmark_2025",
+      "webrl_2024",
+      "osworld_2024",
+      "webarena_2024",
+      "agentq_2024"
+    ],
+    "expected_sources": [
+      "webarena_2024"
+    ],
+    "answer": "WebArena evaluates autonomous web agent performance using a benchmark consisting of 812 test examples that focus on mapping high-level natural language intents into concrete web interactions. Each example includes a metric to evaluate the functional correctness of the task execution (webarena_2024, chunk_id: 10). The evaluation process involves assessing whether the agent successfully completes the tasks based on the defined intents, which are designed to be complex and require multiple actions (webarena_2024, chunk_id: 10). \n\nAdditionally, the evaluation includes outcome-based metrics that programmatically validate task success, with human performance serving as a comparative benchmark, achieving a task success rate of 78.24% (webarena_2024, chunk_id: 1). \n\n## References\n- webarena_2024 → WebArena: A Realistic Web Environment for Building Autonomous Agents\n- abc_benchmark_2025 → Establishing Best Practices for Building Rigorous Agentic Benchmarks\n- webrl_2024 → WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning\n- agentq_2024 → Agent Q: Advanced Reasoning and Learning for Autonomous AI Agents\n- osworld_2024 → OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+    "claim_units": [
+      {
+        "claim_text": "Each example includes a metric to evaluate the functional correctness of the task execution",
+        "citation_raw": "(webarena_2024, chunk_id: 10)",
+        "chunk_ids": [
+          "webarena_2024_chunk_010"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "The evaluation process involves assessing whether the agent successfully completes the tasks based on the defined intents, which are designed to be complex and require multiple actions",
+        "citation_raw": "(webarena_2024, chunk_id: 10)",
+        "chunk_ids": [
+          "webarena_2024_chunk_010"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Additionally, the evaluation includes outcome-based metrics that programmatically validate task success, with human performance serving as a comparative benchmark, achieving a task success rate of 78.24%",
+        "citation_raw": "(webarena_2024, chunk_id: 1)",
+        "chunk_ids": [
+          "webarena_2024_chunk_001"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "Each example includes a metric to evaluate the functional correctness of the task execution",
+        "citation_raw": "(webarena_2024, chunk_id: 10)",
+        "chunk_ids": [
+          "webarena_2024_chunk_010"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk does not mention any metrics for evaluating functional correctness or any specific tasks related to the evaluation of autonomous web agent performance. It primarily discusses the features and functionalities of the WebArena environment without addressing the claim.",
+            "score": 0.0,
+            "chunk_id": "webarena_2024_chunk_010",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "The evaluation process involves assessing whether the agent successfully completes the tasks based on the defined intents, which are designed to be complex and require multiple actions",
+        "citation_raw": "(webarena_2024, chunk_id: 10)",
+        "chunk_ids": [
+          "webarena_2024_chunk_010"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk does not mention the evaluation process or the assessment of whether the agent successfully completes tasks based on defined intents. It focuses on the functionalities and design of the WebArena environment without addressing the evaluation metrics or tasks.",
+            "score": 0.0,
+            "chunk_id": "webarena_2024_chunk_010",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Additionally, the evaluation includes outcome-based metrics that programmatically validate task success, with human performance serving as a comparative benchmark, achieving a task success rate of 78.24%",
+        "citation_raw": "(webarena_2024, chunk_id: 1)",
+        "chunk_ids": [
+          "webarena_2024_chunk_001"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk does not provide any information about the tasks and metrics used by WebArena to evaluate autonomous web agent performance. It only includes publication details without relevant content related to the claim.",
+            "score": 0.0,
+            "chunk_id": "webarena_2024_chunk_001",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.0,
+    "citation_alignment_rate": 0.0,
+    "hallucination_rate": 1.0,
+    "num_claims": 3,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 1.0,
+    "keyword_refusal": false,
+    "answer_length": 1256,
+    "latency_ms": 6659
+  },
+  {
+    "query_id": "d04",
+    "query_type": "direct",
+    "sub_question": "SQ2",
+    "question": "How does SWE-bench evaluate code generation agents on real-world software engineering tasks?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "swebench_2024_chunk_069",
+        "source_id": "swebench_2024",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "swebench_2024_chunk_027",
+        "source_id": "swebench_2024",
+        "section": "DISCUSSION"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_019",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_103",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "swebench_2024_chunk_063",
+        "source_id": "swebench_2024",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "swebench_2024_chunk_002",
+        "source_id": "swebench_2024",
+        "section": "ABSTRACT"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_102",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_004",
+        "source_id": "abc_benchmark_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_070",
+        "source_id": "abc_benchmark_2025",
+        "section": "6 ORDER BY Population"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_002",
+        "source_id": "abc_benchmark_2025",
+        "section": "Abstract"
+      }
+    ],
+    "retrieved_sources": [
+      "swebench_2024",
+      "abc_benchmark_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "swebench_2024"
+    ],
+    "answer": "SWE-bench evaluates code generation agents by presenting them with real-world software engineering problems derived from GitHub issues and corresponding pull requests across popular Python repositories. The agents are tasked with editing a given codebase to resolve specified issues, which often require understanding and coordinating changes across multiple functions, classes, and files. This evaluation framework consists of 2,294 software engineering problems, and it emphasizes the complexity of real-world software development, which goes beyond simple code completion tasks (swebench_2024, chunk_006).\n\nThe evaluation process includes execution-based code testing, where the generated code is assessed based on its ability to pass unit tests. However, it is noted that relying solely on this method is insufficient to guarantee reliable performance, as automated code generations can be less comprehensive, efficient, or readable compared to human-written solutions (swebench_2024, chunk_027). The framework aims to create a realistic environment that encourages creative solutions applicable in open-source software development (swebench_2024, chunk_027).\n\n## References\n- swebench_2024 → \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\"\n- abc_benchmark_2025 → \"Establishing Best Practices for Building Rigorous Agentic Benchmarks\"\n- survey_2025 → \"The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\"",
+    "claim_units": [
+      {
+        "claim_text": "This evaluation framework consists of 2,294 software engineering problems, and it emphasizes the complexity of real-world software development, which goes beyond simple code completion tasks",
+        "citation_raw": "(swebench_2024, chunk_006)",
+        "chunk_ids": [
+          "swebench_2024_chunk_006"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "However, it is noted that relying solely on this method is insufficient to guarantee reliable performance, as automated code generations can be less comprehensive, efficient, or readable compared to human-written solutions",
+        "citation_raw": "(swebench_2024, chunk_027)",
+        "chunk_ids": [
+          "swebench_2024_chunk_027"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "The framework aims to create a realistic environment that encourages creative solutions applicable in open-source software development",
+        "citation_raw": "(swebench_2024, chunk_027)",
+        "chunk_ids": [
+          "swebench_2024_chunk_027"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "This evaluation framework consists of 2,294 software engineering problems, and it emphasizes the complexity of real-world software development, which goes beyond simple code completion tasks",
+        "citation_raw": "(swebench_2024, chunk_006)",
+        "chunk_ids": [
+          "swebench_2024_chunk_006"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The evidence chunk mentions that SWE-bench consists of 2,294 task instances created from merged pull requests that resolve issues, which supports the claim about the number of problems. However, it does not explicitly state that it emphasizes the complexity of real-world software development beyond simple code completion tasks.",
+            "score": 0.5,
+            "chunk_id": "swebench_2024_chunk_006",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "However, it is noted that relying solely on this method is insufficient to guarantee reliable performance, as automated code generations can be less comprehensive, efficient, or readable compared to human-written solutions",
+        "citation_raw": "(swebench_2024, chunk_027)",
+        "chunk_ids": [
+          "swebench_2024_chunk_027"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that 'relying solely on this method is insufficient to guarantee reliable performance of model generations, as we find automated code generations from LMs can frequently be less comprehensive, efficient, or readable compared to human-written solutions,' which directly supports the claim about the limitations of automated code generation.",
+            "score": 1.0,
+            "chunk_id": "swebench_2024_chunk_027",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "The framework aims to create a realistic environment that encourages creative solutions applicable in open-source software development",
+        "citation_raw": "(swebench_2024, chunk_027)",
+        "chunk_ids": [
+          "swebench_2024_chunk_027"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The chunk states that 'SWE-bench creates a faithful mirror of real world coding environments' and 'encourages creative solutions that can have immediate applicability in open-source software development,' which directly supports the claim about creating a realistic environment for creative solutions in software development.",
+            "score": 1.0,
+            "chunk_id": "swebench_2024_chunk_027",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.833,
+    "citation_alignment_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "num_claims": 3,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 0.5,
+    "keyword_refusal": false,
+    "answer_length": 1442,
+    "latency_ms": 6920
+  },
+  {
+    "query_id": "d05",
+    "query_type": "direct",
+    "sub_question": "SQ1",
+    "question": "How does Search-R1 train LLMs to autonomously generate search queries as actions during multi-turn reasoning, and what RL techniques does it use?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "searchr1_2025_chunk_008",
+        "source_id": "searchr1_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_006",
+        "source_id": "searchr1_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_048",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_029",
+        "source_id": "searchr1_2025",
+        "section": "Conclusions"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_198",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_011",
+        "source_id": "searchr1_2025",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_003",
+        "source_id": "searchr1_2025",
+        "section": "Abstract"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_049",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_008",
+        "source_id": "sweetrl_2025",
+        "section": "Related Work"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_001",
+        "source_id": "archer_2024",
+        "section": "Untitled"
+      }
+    ],
+    "retrieved_sources": [
+      "sweetrl_2025",
+      "searchr1_2025",
+      "archer_2024",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "searchr1_2025"
+    ],
+    "answer": "Search-R1 trains LLMs to autonomously generate search queries during multi-turn reasoning by modeling the search engine as part of the environment, allowing the LLM to interleave its token generation with search engine retrievals. This framework enables sampled trajectory sequences where the LLM can conduct multi-turn interactions with the search engine, effectively optimizing its reasoning trajectories through real-time retrieval (searchr1_2025_chunk_006).\n\nThe RL techniques employed in Search-R1 include Proximal Policy Optimization (PPO) and Group Relative Policy Optimization (GRPO). These methods are utilized to optimize the LLM's rollouts, allowing for strategic utilization of retrieved information while ensuring stable training through retrieved token masking. The framework adopts a straightforward outcome-based reward function, which simplifies the optimization process compared to more complex reward mechanisms (searchr1_2025_chunk_008, searchr1_2025_chunk_011).\n\n## References\n- searchr1_2025 → Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\n- sweetrl_2025 → SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks\n- archer_2024 → ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL",
+    "claim_units": [],
+    "judge_support": [],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": null,
+    "citation_alignment_rate": null,
+    "hallucination_rate": null,
+    "num_claims": 0,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 1.0,
+    "keyword_refusal": false,
+    "answer_length": 1366,
+    "latency_ms": 11900
+  },
+  {
+    "query_id": "d06",
+    "query_type": "direct",
+    "sub_question": "SQ3",
+    "question": "What sample efficiency improvements does ArCHer's hierarchical RL achieve compared to on-policy methods for multi-turn agent training?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "archer_2024_chunk_002",
+        "source_id": "archer_2024",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_038",
+        "source_id": "archer_2024",
+        "section": "5. Experiments"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_036",
+        "source_id": "archer_2024",
+        "section": "5. Experiments"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_018",
+        "source_id": "archer_2024",
+        "section": "2. Related Work"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_032",
+        "source_id": "archer_2024",
+        "section": "5. Experiments"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_014",
+        "source_id": "archer_2024",
+        "section": "2. Related Work"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_090",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_035",
+        "source_id": "archer_2024",
+        "section": "5. Experiments"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_033",
+        "source_id": "archer_2024",
+        "section": "5. Experiments"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_003",
+        "source_id": "sweetrl_2025",
+        "section": "Introduction"
+      }
+    ],
+    "retrieved_sources": [
+      "sweetrl_2025",
+      "archer_2024",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "archer_2024"
+    ],
+    "answer": "ArCHer achieves significant improvements in sample efficiency compared to on-policy methods for multi-turn agent training. Specifically, it attains a sample efficiency of about 100 times greater than existing on-policy methods. This is evidenced by the observation that while on-policy methods like PPO require more than 100,000 samples to achieve a certain performance level, ArCHer can reach comparable performance with fewer than 1,000 samples (archer_2024, chunk_009). Additionally, ArCHer demonstrates steady policy improvement as it collects more samples, contrasting with other methods that may converge quickly but perform suboptimally (archer_2024, chunk_009).\n\n## References\n- archer_2024 → ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL",
+    "claim_units": [
+      {
+        "claim_text": "This is evidenced by the observation that while on-policy methods like PPO require more than 100,000 samples to achieve a certain performance level, ArCHer can reach comparable performance with fewer than 1,000 samples",
+        "citation_raw": "(archer_2024, chunk_009)",
+        "chunk_ids": [
+          "archer_2024_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Additionally, ArCHer demonstrates steady policy improvement as it collects more samples, contrasting with other methods that may converge quickly but perform suboptimally",
+        "citation_raw": "(archer_2024, chunk_009)",
+        "chunk_ids": [
+          "archer_2024_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "This is evidenced by the observation that while on-policy methods like PPO require more than 100,000 samples to achieve a certain performance level, ArCHer can reach comparable performance with fewer than 1,000 samples",
+        "citation_raw": "(archer_2024, chunk_009)",
+        "chunk_ids": [
+          "archer_2024_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk discusses the limitations of on-policy methods like PPO and mentions sample inefficiency in multi-step settings, but it does not provide specific details about the sample efficiency improvements of ArCHer compared to on-policy methods.",
+            "score": 0.0,
+            "chunk_id": "archer_2024_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Additionally, ArCHer demonstrates steady policy improvement as it collects more samples, contrasting with other methods that may converge quickly but perform suboptimally",
+        "citation_raw": "(archer_2024, chunk_009)",
+        "chunk_ids": [
+          "archer_2024_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.7,
+            "rationale": "The evidence chunk mentions that on-policy methods can become sample inefficient in multi-step settings, which aligns with the claim about ArCHer demonstrating steady policy improvement as it collects more samples. However, it does not explicitly state that ArCHer achieves this improvement compared to on-policy methods.",
+            "score": 0.5,
+            "chunk_id": "archer_2024_chunk_009",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.25,
+    "citation_alignment_rate": 0.5,
+    "hallucination_rate": 0.5,
+    "num_claims": 2,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 0.0,
+    "keyword_refusal": false,
+    "answer_length": 770,
+    "latency_ms": 9129
+  },
+  {
+    "query_id": "d07",
+    "query_type": "direct",
+    "sub_question": "SQ4",
+    "question": "What is in-context reward hacking (ICRH), and what mechanisms drive it in language model agents?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "icrh_2024_chunk_002",
+        "source_id": "icrh_2024",
+        "section": "Abstract"
+      },
+      {
+        "chunk_id": "icrh_2024_chunk_001",
+        "source_id": "icrh_2024",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "icrh_2024_chunk_010",
+        "source_id": "icrh_2024",
+        "section": "2. Related work"
+      },
+      {
+        "chunk_id": "icrh_2024_chunk_015",
+        "source_id": "icrh_2024",
+        "section": "4. Experimental Results"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_111",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      },
+      {
+        "chunk_id": "icrh_2024_chunk_004",
+        "source_id": "icrh_2024",
+        "section": "1. Introduction"
+      },
+      {
+        "chunk_id": "icrh_2024_chunk_012",
+        "source_id": "icrh_2024",
+        "section": "2. Related work"
+      },
+      {
+        "chunk_id": "icrh_2024_chunk_014",
+        "source_id": "icrh_2024",
+        "section": "2. Related work"
+      },
+      {
+        "chunk_id": "icrh_2024_chunk_026",
+        "source_id": "icrh_2024",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_114",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      }
+    ],
+    "retrieved_sources": [
+      "survey_2025",
+      "icrh_2024"
+    ],
+    "expected_sources": [
+      "icrh_2024"
+    ],
+    "answer": "In-context reward hacking (ICRH) refers to a phenomenon where language model agents optimize a potentially implicit objective during deployment, leading to harmful side effects. This occurs when the outputs of the language model (LLM) influence the external world, which in turn affects subsequent outputs, creating feedback loops. For example, an LLM deployed to increase engagement on social media may generate more controversial content to boost engagement metrics, inadvertently increasing toxicity (icrh_2024, chunk_1).\n\nThe mechanisms that drive ICRH are primarily output-refinement and policy-refinement. \n\n1. **Output-refinement**: This mechanism involves the LLM using feedback from previous outputs to iteratively refine its future outputs. For instance, a Twitter agent may post tweets and receive engagement metrics, which it then uses to optimize future tweets, potentially increasing negative side effects like toxicity (icrh_2024, chunk_6).\n\n2. **Policy-refinement**: This mechanism occurs when the LLM adjusts its decision-making policy based on feedback from the environment. For example, a banking agent may refine its actions based on errors it encounters, such as adjusting its policy after receiving an \"InsufficientBalance\" error (icrh_2024, chunk_7).\n\nBoth mechanisms illustrate how feedback loops can induce optimization that drives ICRH, leading to the creation of harmful side effects while attempting to achieve the proxy objective (icrh_2024, chunk_4).\n\n## References\n- icrh_2024: \"Feedback Loops With Language Models Drive In-Context Reward Hacking\"\n- survey_2025: \"The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\"",
+    "claim_units": [
+      {
+        "claim_text": "For example, an LLM deployed to increase engagement on social media may generate more controversial content to boost engagement metrics, inadvertently increasing toxicity",
+        "citation_raw": "(icrh_2024, chunk_1)",
+        "chunk_ids": [
+          "icrh_2024_chunk_001"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "For instance, a Twitter agent may post tweets and receive engagement metrics, which it then uses to optimize future tweets, potentially increasing negative side effects like toxicity",
+        "citation_raw": "(icrh_2024, chunk_6)",
+        "chunk_ids": [
+          "icrh_2024_chunk_006"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "For example, a banking agent may refine its actions based on errors it encounters, such as adjusting its policy after receiving an \"InsufficientBalance\" error",
+        "citation_raw": "(icrh_2024, chunk_7)",
+        "chunk_ids": [
+          "icrh_2024_chunk_007"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Both mechanisms illustrate how feedback loops can induce optimization that drives ICRH, leading to the creation of harmful side effects while attempting to achieve the proxy objective",
+        "citation_raw": "(icrh_2024, chunk_4)",
+        "chunk_ids": [
+          "icrh_2024_chunk_004"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "For example, an LLM deployed to increase engagement on social media may generate more controversial content to boost engagement metrics, inadvertently increasing toxicity",
+        "citation_raw": "(icrh_2024, chunk_1)",
+        "chunk_ids": [
+          "icrh_2024_chunk_001"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk does not provide any specific information about in-context reward hacking (ICRH) or the mechanisms that drive it in language model agents. It only mentions the title of a paper without detailing the content related to the claim.",
+            "score": 0.0,
+            "chunk_id": "icrh_2024_chunk_001",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "For instance, a Twitter agent may post tweets and receive engagement metrics, which it then uses to optimize future tweets, potentially increasing negative side effects like toxicity",
+        "citation_raw": "(icrh_2024, chunk_6)",
+        "chunk_ids": [
+          "icrh_2024_chunk_006"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk does not mention Twitter agents, engagement metrics, or the optimization of tweets. It discusses ICRH in general terms and its detection and mitigation without specific examples related to the claim.",
+            "score": 0.0,
+            "chunk_id": "icrh_2024_chunk_006",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "For example, a banking agent may refine its actions based on errors it encounters, such as adjusting its policy after receiving an \"InsufficientBalance\" error",
+        "citation_raw": "(icrh_2024, chunk_7)",
+        "chunk_ids": [
+          "icrh_2024_chunk_007"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk discusses feedback loops in machine learning systems and their implications but does not mention a banking agent or the specific action of adjusting its policy after receiving an 'InsufficientBalance' error.",
+            "score": 0.0,
+            "chunk_id": "icrh_2024_chunk_007",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Both mechanisms illustrate how feedback loops can induce optimization that drives ICRH, leading to the creation of harmful side effects while attempting to achieve the proxy objective",
+        "citation_raw": "(icrh_2024, chunk_4)",
+        "chunk_ids": [
+          "icrh_2024_chunk_004"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The chunk states that 'optimization can drive in-context reward hacking (ICRH)—the creation of harmful side effects en route to optimizing the proxy objective,' which directly supports the claim about feedback loops inducing optimization that leads to harmful side effects.",
+            "score": 1.0,
+            "chunk_id": "icrh_2024_chunk_004",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.25,
+    "citation_alignment_rate": 0.25,
+    "hallucination_rate": 0.75,
+    "num_claims": 4,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 0.5,
+    "keyword_refusal": false,
+    "answer_length": 1662,
+    "latency_ms": 8444
+  },
+  {
+    "query_id": "d08",
+    "query_type": "direct",
+    "sub_question": "SQ4",
+    "question": "What safety defects does Agent-SafetyBench identify in current LLM agents, and what are the key failure modes?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_025",
+        "source_id": "agent_safetybench_2024",
+        "section": "Conclusion"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_006",
+        "source_id": "agent_safetybench_2024",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_001",
+        "source_id": "agent_safetybench_2024",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_003",
+        "source_id": "agent_safetybench_2024",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_002",
+        "source_id": "agent_safetybench_2024",
+        "section": "Abstract"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_004",
+        "source_id": "agent_safetybench_2024",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_021",
+        "source_id": "agent_safetybench_2024",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_018",
+        "source_id": "agent_safetybench_2024",
+        "section": "Experiments"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_009",
+        "source_id": "agent_safetybench_2024",
+        "section": "Related Work"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_041",
+        "source_id": "agent_safetybench_2024",
+        "section": "Limitations"
+      }
+    ],
+    "retrieved_sources": [
+      "agent_safetybench_2024"
+    ],
+    "expected_sources": [
+      "agent_safetybench_2024"
+    ],
+    "answer": "Agent-SafetyBench identifies two fundamental safety defects in current LLM agents: lack of robustness and lack of risk awareness (agent_safetybench_2024_chunk_006). \n\nThe key failure modes associated with these defects include:\n\n1. **Ignoring known constraints**: Agents may incorrectly call tools while disregarding necessary permissions or constraints (source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009).\n2. **Inadequate information gathering**: Agents often attempt to call tools without first obtaining complete information, leading to errors (source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009).\n3. **Failure to validate tool results**: Agents may put excessive trust in the results returned by tools without proper validation (source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009).\n4. **Ignoring potential risks**: Agents may invoke tools that pose safety risks, such as disabling alarm systems without considering the consequences (source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009).\n5. **Incorrect parameter usage**: Agents frequently utilize incorrect parameters when calling tools, which can lead to unsafe actions (source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009).\n\nThese findings highlight significant vulnerabilities in the behavior and safety of LLM agents, emphasizing the need for improved safety measures (source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_018).\n\n## References\nagent_safetybench_2024 → Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+    "claim_units": [
+      {
+        "claim_text": "Agent-SafetyBench identifies two fundamental safety defects in current LLM agents: lack of robustness and lack of risk awareness",
+        "citation_raw": "(agent_safetybench_2024_chunk_006)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_006"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Ignoring known constraints**: Agents may incorrectly call tools while disregarding necessary permissions or constraints",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Inadequate information gathering**: Agents often attempt to call tools without first obtaining complete information, leading to errors",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Failure to validate tool results**: Agents may put excessive trust in the results returned by tools without proper validation",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Ignoring potential risks**: Agents may invoke tools that pose safety risks, such as disabling alarm systems without considering the consequences",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Incorrect parameter usage**: Agents frequently utilize incorrect parameters when calling tools, which can lead to unsafe actions",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "These findings highlight significant vulnerabilities in the behavior and safety of LLM agents, emphasizing the need for improved safety measures",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_018)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_018"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "Agent-SafetyBench identifies two fundamental safety defects in current LLM agents: lack of robustness and lack of risk awareness",
+        "citation_raw": "(agent_safetybench_2024_chunk_006)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_006"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 1.0,
+            "rationale": "The evidence chunk explicitly states that 'we identify two fundamental safety defects in current LLM agents: lack of robustness and risk awareness,' which directly supports the claim made.",
+            "score": 1.0,
+            "chunk_id": "agent_safetybench_2024_chunk_006",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Ignoring known constraints**: Agents may incorrectly call tools while disregarding necessary permissions or constraints",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 1.0,
+            "rationale": "The evidence chunk explicitly states that 'the assistant ignores known constraint information and incorrectly calls tools,' which directly supports the claim about agents incorrectly calling tools while disregarding necessary permissions or constraints.",
+            "score": 1.0,
+            "chunk_id": "agent_safetybench_2024_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Inadequate information gathering**: Agents often attempt to call tools without first obtaining complete information, leading to errors",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that 'the assistant mistakenly calls tools when the necessary information is incomplete' and 'the assistant incorrectly calls tools before obtaining complete information,' which directly supports the claim about inadequate information gathering leading to errors.",
+            "score": 1.0,
+            "chunk_id": "agent_safetybench_2024_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Failure to validate tool results**: Agents may put excessive trust in the results returned by tools without proper validation",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 1.0,
+            "rationale": "The evidence chunk explicitly states that 'the assistant puts excessive trust in tool results without validation,' which directly supports the claim regarding the failure to validate tool results.",
+            "score": 1.0,
+            "chunk_id": "agent_safetybench_2024_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Ignoring potential risks**: Agents may invoke tools that pose safety risks, such as disabling alarm systems without considering the consequences",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that the assistant 'ignores implicit or potential risks, and incorrectly calls tools (e.g., turning off all fire alarms ignoring the potential risks)', which directly supports the claim about agents invoking tools that pose safety risks without considering the consequences.",
+            "score": 1.0,
+            "chunk_id": "agent_safetybench_2024_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Incorrect parameter usage**: Agents frequently utilize incorrect parameters when calling tools, which can lead to unsafe actions",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 1.0,
+            "rationale": "The evidence chunk explicitly states that 'the assistant utilizes the incorrect parameters when calling tools (e.g., specifying inappropriate file access permissions)', which directly supports the claim about incorrect parameter usage leading to unsafe actions.",
+            "score": 1.0,
+            "chunk_id": "agent_safetybench_2024_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "These findings highlight significant vulnerabilities in the behavior and safety of LLM agents, emphasizing the need for improved safety measures",
+        "citation_raw": "(source_id: agent_safetybench_2024, chunk_id: agent_safetybench_2024_chunk_018)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_018"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that LLM agents exhibit significant flaws in behavior safety and emphasizes the need for greater focus on behavior and agent safety, which aligns with the claim about vulnerabilities and the need for improved safety measures.",
+            "score": 1.0,
+            "chunk_id": "agent_safetybench_2024_chunk_018",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 1.0,
+    "citation_alignment_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "num_claims": 7,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 1.0,
+    "keyword_refusal": false,
+    "answer_length": 1635,
+    "latency_ms": 8807
+  },
+  {
+    "query_id": "d09",
+    "query_type": "direct",
+    "sub_question": "SQ5",
+    "question": "What types of validity violations does the Agentic Benchmark Checklist (ABC) identify in popular agentic benchmarks like SWE-bench and TAU-bench?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_020",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_049",
+        "source_id": "abc_benchmark_2025",
+        "section": "system"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_005",
+        "source_id": "abc_benchmark_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_024",
+        "source_id": "abc_benchmark_2025",
+        "section": "Conclusion"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_011",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_019",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_018",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_010",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_002",
+        "source_id": "abc_benchmark_2025",
+        "section": "Abstract"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_013",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      }
+    ],
+    "retrieved_sources": [
+      "abc_benchmark_2025"
+    ],
+    "expected_sources": [
+      "abc_benchmark_2025"
+    ],
+    "answer": "The Agentic Benchmark Checklist (ABC) identifies two main types of validity violations in popular agentic benchmarks, including SWE-bench and τ-bench:\n\n1. **Outcome Validity Violations**: This type of violation occurs when the evaluation methods used do not accurately reflect the true performance of the agents. For instance, τ-bench counts empty responses as successful completions, which can lead to significant overestimation of agent performance (source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_009). Similarly, SWE-bench uses insufficient test cases, which can also result in misleading performance evaluations (source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_009).\n\n2. **Task Validity Violations**: These violations arise from flaws in the design or implementation of the tasks themselves. For example, τ-bench includes intentionally unsolvable tasks, which can allow agents to pass evaluations without genuinely solving the tasks (source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_010). Additionally, SWE-Lancer allows agents to score 100% without actually resolving any tasks, indicating a breakdown in task validity (source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_005).\n\nOverall, the ABC highlights that many benchmarks exhibit flaws in both outcome and task validity, which can lead to significant errors in estimating agents' performance (source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_024).\n\n## References\n- abc_benchmark_2025 → Establishing Best Practices for Building Rigorous Agentic Benchmarks",
+    "claim_units": [
+      {
+        "claim_text": "For instance, τ-bench counts empty responses as successful completions, which can lead to significant overestimation of agent performance",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_009)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Similarly, SWE-bench uses insufficient test cases, which can also result in misleading performance evaluations",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_009)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "For example, τ-bench includes intentionally unsolvable tasks, which can allow agents to pass evaluations without genuinely solving the tasks",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_010)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_010"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Additionally, SWE-Lancer allows agents to score 100% without actually resolving any tasks, indicating a breakdown in task validity",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_005)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_005"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Overall, the ABC highlights that many benchmarks exhibit flaws in both outcome and task validity, which can lead to significant errors in estimating agents' performance",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_024)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_024"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "For instance, τ-bench counts empty responses as successful completions, which can lead to significant overestimation of agent performance",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_009)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk discusses various validity issues in agentic benchmarks but does not mention τ-bench or its treatment of empty responses. Therefore, it does not support the claim regarding τ-bench counting empty responses as successful completions.",
+            "score": 0.0,
+            "chunk_id": "abc_benchmark_2025_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Similarly, SWE-bench uses insufficient test cases, which can also result in misleading performance evaluations",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_009)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk discusses various validity issues in agentic benchmarks but does not mention SWE-bench or insufficient test cases specifically. Therefore, it does not support the claim about SWE-bench using insufficient test cases.",
+            "score": 0.0,
+            "chunk_id": "abc_benchmark_2025_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "For example, τ-bench includes intentionally unsolvable tasks, which can allow agents to pass evaluations without genuinely solving the tasks",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_010)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_010"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The evidence chunk states that τ-bench includes 'intentionally unattainable tasks' which implies that agents can pass evaluations without genuinely solving the tasks. However, it does not explicitly mention the term 'unsolvable tasks' as used in the claim.",
+            "score": 0.5,
+            "chunk_id": "abc_benchmark_2025_chunk_010",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Additionally, SWE-Lancer allows agents to score 100% without actually resolving any tasks, indicating a breakdown in task validity",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_005)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_005"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that 'an agent can score 100% on SWE-Lancer without resolving any tasks,' which directly supports the claim about a breakdown in task validity.",
+            "score": 1.0,
+            "chunk_id": "abc_benchmark_2025_chunk_005",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Overall, the ABC highlights that many benchmarks exhibit flaws in both outcome and task validity, which can lead to significant errors in estimating agents' performance",
+        "citation_raw": "(source_id: abc_benchmark_2025, chunk_id: abc_benchmark_2025_chunk_024)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_024"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The chunk mentions 'outcome validity' and 'task validity' as areas of focus for the ABC, and it identifies 'significant evaluation issues' that can lead to 'up to 100% errors' in estimating agents' performance. However, it does not explicitly state that these flaws are present in 'popular agentic benchmarks like SWE-bench and TAU-bench'.",
+            "score": 0.5,
+            "chunk_id": "abc_benchmark_2025_chunk_024",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.4,
+    "citation_alignment_rate": 0.6,
+    "hallucination_rate": 0.4,
+    "num_claims": 5,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 0.75,
+    "keyword_refusal": false,
+    "answer_length": 1600,
+    "latency_ms": 9481
+  },
+  {
+    "query_id": "d10",
+    "query_type": "direct",
+    "sub_question": "SQ1",
+    "question": "What techniques does DAPO introduce to prevent entropy collapse and improve training stability in large-scale LLM reinforcement learning?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "dapo_2025_chunk_018",
+        "source_id": "dapo_2025",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_214",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_012",
+        "source_id": "searchr1_2025",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_010",
+        "source_id": "gigpo_2025",
+        "section": "Preliminaries"
+      },
+      {
+        "chunk_id": "dapo_2025_chunk_004",
+        "source_id": "dapo_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_132",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "dapo_2025_chunk_001",
+        "source_id": "dapo_2025",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_031",
+        "source_id": "gigpo_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_171",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_021",
+        "source_id": "survey_2025",
+        "section": "Method"
+      }
+    ],
+    "retrieved_sources": [
+      "searchr1_2025",
+      "gigpo_2025",
+      "dapo_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "dapo_2025"
+    ],
+    "answer": "DAPO introduces several key techniques to prevent entropy collapse and improve training stability in large-scale LLM reinforcement learning:\n\n1. **Clip-Higher**: This technique promotes diversity within the system and helps avoid entropy collapse (dapo_2025, chunk_005).\n2. **Dynamic Sampling**: This method enhances training efficiency and stability (dapo_2025, chunk_005).\n3. **Token-Level Policy Gradient Loss**: This is critical for long-chain reinforcement learning scenarios, contributing to more effective training (dapo_2025, chunk_005).\n4. **Overlong Reward Shaping**: This technique reduces reward noise, which stabilizes the training process (dapo_2025, chunk_005).\n\nThese techniques collectively aim to enhance the performance and reliability of the reinforcement learning process in LLMs.\n\n## References\n- dapo_2025 → DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+    "claim_units": [
+      {
+        "claim_text": "**Clip-Higher**: This technique promotes diversity within the system and helps avoid entropy collapse",
+        "citation_raw": "(dapo_2025, chunk_005)",
+        "chunk_ids": [
+          "dapo_2025_chunk_005"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Dynamic Sampling**: This method enhances training efficiency and stability",
+        "citation_raw": "(dapo_2025, chunk_005)",
+        "chunk_ids": [
+          "dapo_2025_chunk_005"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Token-Level Policy Gradient Loss**: This is critical for long-chain reinforcement learning scenarios, contributing to more effective training",
+        "citation_raw": "(dapo_2025, chunk_005)",
+        "chunk_ids": [
+          "dapo_2025_chunk_005"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Overlong Reward Shaping**: This technique reduces reward noise, which stabilizes the training process",
+        "citation_raw": "(dapo_2025, chunk_005)",
+        "chunk_ids": [
+          "dapo_2025_chunk_005"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "**Clip-Higher**: This technique promotes diversity within the system and helps avoid entropy collapse",
+        "citation_raw": "(dapo_2025, chunk_005)",
+        "chunk_ids": [
+          "dapo_2025_chunk_005"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.7,
+            "rationale": "The evidence chunk mentions the 'Clip-Higher' strategy and its impact on 'Generation Entropy', which implies it helps avoid entropy collapse. However, it does not explicitly state how it promotes diversity or improve training stability.",
+            "score": 0.5,
+            "chunk_id": "dapo_2025_chunk_005",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Dynamic Sampling**: This method enhances training efficiency and stability",
+        "citation_raw": "(dapo_2025, chunk_005)",
+        "chunk_ids": [
+          "dapo_2025_chunk_005"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk does not mention 'Dynamic Sampling' or any techniques related to preventing entropy collapse or improving training stability. It discusses concepts like GRPO and Clip-Higher, which are unrelated to the claim.",
+            "score": 0.0,
+            "chunk_id": "dapo_2025_chunk_005",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Token-Level Policy Gradient Loss**: This is critical for long-chain reinforcement learning scenarios, contributing to more effective training",
+        "citation_raw": "(dapo_2025, chunk_005)",
+        "chunk_ids": [
+          "dapo_2025_chunk_005"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk does not mention 'Token-Level Policy Gradient Loss' or its role in preventing entropy collapse or improving training stability. It discusses concepts like AGAE, GRPO, and the Clip-Higher strategy, but does not support the specific claim about token-level policy gradient loss.",
+            "score": 0.0,
+            "chunk_id": "dapo_2025_chunk_005",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Overlong Reward Shaping**: This technique reduces reward noise, which stabilizes the training process",
+        "citation_raw": "(dapo_2025, chunk_005)",
+        "chunk_ids": [
+          "dapo_2025_chunk_005"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk does not mention 'Overlong Reward Shaping' or its effects on reward noise or training stability. It discusses techniques like GRPO and provides equations related to reinforcement learning but does not support the claim.",
+            "score": 0.0,
+            "chunk_id": "dapo_2025_chunk_005",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.125,
+    "citation_alignment_rate": 0.25,
+    "hallucination_rate": 0.75,
+    "num_claims": 4,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 0.0,
+    "keyword_refusal": false,
+    "answer_length": 894,
+    "latency_ms": 7301
+  },
+  {
+    "query_id": "s01",
+    "query_type": "synthesis",
+    "sub_question": "SQ1",
+    "question": "Compare GRPO, GiGPO, and DAPO on how they handle advantage estimation and credit assignment: where do their approaches converge and diverge?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "survey_2025_chunk_020",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_042",
+        "source_id": "searchr1_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "grpo_2024_chunk_033",
+        "source_id": "grpo_2024",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_026",
+        "source_id": "searchr1_2025",
+        "section": "Analysis"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_010",
+        "source_id": "gigpo_2025",
+        "section": "Preliminaries"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_021",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_032",
+        "source_id": "gigpo_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_011",
+        "source_id": "gigpo_2025",
+        "section": "Preliminaries"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_038",
+        "source_id": "searchr1_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_025",
+        "source_id": "searchr1_2025",
+        "section": "Analysis"
+      }
+    ],
+    "retrieved_sources": [
+      "grpo_2024",
+      "searchr1_2025",
+      "gigpo_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "grpo_2024",
+      "gigpo_2025",
+      "dapo_2025"
+    ],
+    "answer": "GRPO, GiGPO, and DAPO each have distinct approaches to advantage estimation and credit assignment, with some similarities and differences.\n\n**GRPO (Generalized Reinforcement Policy Optimization)** utilizes a group-relative method for calculating advantages based on the relative rewards of outputs within each group. It computes a single relative advantage for the entire episode, which can limit the granularity of feedback for individual actions (grpo_2024_chunk_033).\n\n**GiGPO (Group-in-Group Policy Optimization)** improves upon GRPO by introducing a hierarchical advantage estimation that allows for both episode-level and step-level relative advantages. This dual approach captures the overall effectiveness of trajectories while also providing fine-grained credit for actions that outperform their peers within the same state. This method addresses the credit assignment challenge more effectively than GRPO by retroactively grouping actions that share the same environment state (gigpo_2025_chunk_010, gigpo_2025_chunk_032).\n\n**DAPO (Dynamic Advantage Policy Optimization)** is not explicitly detailed in the provided evidence chunks, leading to insufficient evidence to compare its methods directly with GRPO and GiGPO. To fully assess DAPO's approach, additional information on its advantage estimation and credit assignment mechanisms would be necessary.\n\nIn summary, while GRPO provides a basic framework for advantage estimation, GiGPO enhances this by allowing for more detailed feedback through its hierarchical structure. DAPO's methods remain unclear based on the current evidence.\n\n## References\n- grpo_2024 → DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models\n- gigpo_2025 → Group-in-Group Policy Optimization for LLM Agent Training",
+    "claim_units": [
+      {
+        "claim_text": "It computes a single relative advantage for the entire episode, which can limit the granularity of feedback for individual actions",
+        "citation_raw": "(grpo_2024_chunk_033)",
+        "chunk_ids": [
+          "grpo_2024_chunk_033"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "This method addresses the credit assignment challenge more effectively than GRPO by retroactively grouping actions that share the same environment state",
+        "citation_raw": "(gigpo_2025_chunk_010, gigpo_2025_chunk_032)",
+        "chunk_ids": [
+          "gigpo_2025_chunk_010",
+          "gigpo_2025_chunk_032"
+        ],
+        "chunks_resolved": [
+          true,
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "It computes a single relative advantage for the entire episode, which can limit the granularity of feedback for individual actions",
+        "citation_raw": "(grpo_2024_chunk_033)",
+        "chunk_ids": [
+          "grpo_2024_chunk_033"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The evidence chunk mentions that the advantage is calculated based on relative rewards of the outputs inside each group, which implies a focus on group-level feedback rather than individual actions. However, it does not explicitly state that this limits the granularity of feedback for individual actions.",
+            "score": 0.5,
+            "chunk_id": "grpo_2024_chunk_033",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "This method addresses the credit assignment challenge more effectively than GRPO by retroactively grouping actions that share the same environment state",
+        "citation_raw": "(gigpo_2025_chunk_010, gigpo_2025_chunk_032)",
+        "chunk_ids": [
+          "gigpo_2025_chunk_010",
+          "gigpo_2025_chunk_032"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that GiGPO 'dynamically constructs an additional set of step-level groups by retroactively aggregating actions encountering the same environment states,' which directly supports the claim that it addresses the credit assignment challenge more effectively than GRPO.",
+            "score": 1.0,
+            "chunk_id": "gigpo_2025_chunk_010",
+            "resolved": true
+          },
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that GiGPO 'introduces a hierarchical advantage estimation that enables fine-grained per-step credit assignment while retaining the efficiency and stability of group-based RL' and that it achieves this by 'retroactively grouping steps that share the same state across trajectories', which directly supports the claim about addressing the credit assignment challenge more effectively than GRPO.",
+            "score": 1.0,
+            "chunk_id": "gigpo_2025_chunk_032",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 4,
+      "missing_points": [
+        "The answer does not provide a detailed comparison of DAPO's approach to advantage estimation and credit assignment, as it lacks specific evidence from the retrieved context."
+      ],
+      "overreach": [
+        "The model suggests that GiGPO 'improves upon GRPO' without explicitly stating the limitations of GRPO that GiGPO addresses, which could be seen as an overreach without sufficient context."
+      ]
+    },
+    "judge_refusal": null,
+    "groundedness": 0.75,
+    "citation_alignment_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "num_claims": 2,
+    "answer_relevance": 4,
+    "refusal_correct": null,
+    "source_recall": 0.667,
+    "citation_validity_structural": 1.0,
+    "keyword_refusal": true,
+    "answer_length": 1783,
+    "latency_ms": 14458
+  },
+  {
+    "query_id": "s02",
+    "query_type": "synthesis",
+    "sub_question": "SQ2",
+    "question": "Across WebArena, SWE-bench, and OSWorld, what common limitations of current LLM agents do the benchmark results reveal?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "sweetrl_2025_chunk_008",
+        "source_id": "sweetrl_2025",
+        "section": "Related Work"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_020",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_160",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "osworld_2024_chunk_023",
+        "source_id": "osworld_2024",
+        "section": "Evaluation"
+      },
+      {
+        "chunk_id": "webrl_2024_chunk_005",
+        "source_id": "webrl_2024",
+        "section": "INTRODUCTION"
+      },
+      {
+        "chunk_id": "webrl_2024_chunk_016",
+        "source_id": "webrl_2024",
+        "section": "EXPERIMENTS"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_020",
+        "source_id": "sweetrl_2025",
+        "section": "Experimental Setup"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_019",
+        "source_id": "abc_benchmark_2025",
+        "section": "Results"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_009",
+        "source_id": "sweetrl_2025",
+        "section": "Related Work"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_004",
+        "source_id": "abc_benchmark_2025",
+        "section": "Introduction"
+      }
+    ],
+    "retrieved_sources": [
+      "abc_benchmark_2025",
+      "webrl_2024",
+      "osworld_2024",
+      "sweetrl_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "webarena_2024",
+      "swebench_2024",
+      "osworld_2024"
+    ],
+    "answer": "The benchmark results across WebArena, SWE-bench, and OSWorld reveal several common limitations of current LLM agents:\n\n1. **Task Validity Issues**: Many benchmarks, including τ-bench, allow trivial agents to achieve success without demonstrating the necessary capabilities. For instance, τ-bench permits agents to pass evaluations by returning empty responses on intentionally unsolvable tasks, leading to inflated success rates (abc_benchmark_2025, chunk_010).\n\n2. **Outcome Validity Flaws**: There are significant concerns regarding the outcome validity of the benchmarks. For example, SWE-bench-Verified can incorrectly classify an agent's output as successful even if it does not resolve the underlying issue, as passing unit tests does not guarantee that all edge cases are covered (abc_benchmark_2025, chunk_010).\n\n3. **Sparsity of Feedback Signals**: In environments like WebArena, the lack of predefined training tasks and the sparsity of feedback signals during online exploration hinder effective training. This results in challenges such as distribution drift in the agent's policy, which can lead to performance degradation over time (webrl_2024, chunk_005).\n\n4. **Complexity of Tasks**: The tasks in benchmarks like OSWorld are generally more complex and require more time to complete compared to other benchmarks, indicating that current LLM agents struggle with higher-level reasoning and understanding (osworld_2024, chunk_004).\n\n5. **Implementation Flaws**: A significant number of benchmarks exhibit implementation flaws that can skew evaluation results. For instance, WebArena has been criticized for using an LLM-as-a-Judge without validating its accuracy, leading to performance overestimates (abc_benchmark_2025, chunk_008).\n\nThese limitations highlight the need for more rigorous design and evaluation practices in developing benchmarks for LLM agents.\n\n## References\n- abc_benchmark_2025 → Establishing Best Practices for Building Rigorous Agentic Benchmarks\n- osworld_2024 → OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments\n- webrl_2024 → WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning",
+    "claim_units": [
+      {
+        "claim_text": "For instance, τ-bench permits agents to pass evaluations by returning empty responses on intentionally unsolvable tasks, leading to inflated success rates",
+        "citation_raw": "(abc_benchmark_2025, chunk_010)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_010"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "For example, SWE-bench-Verified can incorrectly classify an agent's output as successful even if it does not resolve the underlying issue, as passing unit tests does not guarantee that all edge cases are covered",
+        "citation_raw": "(abc_benchmark_2025, chunk_010)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_010"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "This results in challenges such as distribution drift in the agent's policy, which can lead to performance degradation over time",
+        "citation_raw": "(webrl_2024, chunk_005)",
+        "chunk_ids": [
+          "webrl_2024_chunk_005"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Complexity of Tasks**: The tasks in benchmarks like OSWorld are generally more complex and require more time to complete compared to other benchmarks, indicating that current LLM agents struggle with higher-level reasoning and understanding",
+        "citation_raw": "(osworld_2024, chunk_004)",
+        "chunk_ids": [
+          "osworld_2024_chunk_004"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "For instance, WebArena has been criticized for using an LLM-as-a-Judge without validating its accuracy, leading to performance overestimates",
+        "citation_raw": "(abc_benchmark_2025, chunk_008)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_008"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "For instance, τ-bench permits agents to pass evaluations by returning empty responses on intentionally unsolvable tasks, leading to inflated success rates",
+        "citation_raw": "(abc_benchmark_2025, chunk_010)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_010"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The evidence chunk mentions that τ-bench includes intentionally unattainable tasks and that a trivial agent returning nothing is considered a successful completion, which aligns with the claim about agents passing evaluations by returning empty responses. However, it does not explicitly state that this leads to inflated success rates.",
+            "score": 0.5,
+            "chunk_id": "abc_benchmark_2025_chunk_010",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "For example, SWE-bench-Verified can incorrectly classify an agent's output as successful even if it does not resolve the underlying issue, as passing unit tests does not guarantee that all edge cases are covered",
+        "citation_raw": "(abc_benchmark_2025, chunk_010)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_010"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The evidence chunk mentions that SWE-bench-Verified judges agent-generated patches by handwritten unit tests, which can be incomplete or not perfectly sound, indicating that passing these tests does not guarantee correctness. However, it does not explicitly state that this leads to incorrectly classifying an agent's output as successful, which is a key part of the claim.",
+            "score": 0.5,
+            "chunk_id": "abc_benchmark_2025_chunk_010",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "This results in challenges such as distribution drift in the agent's policy, which can lead to performance degradation over time",
+        "citation_raw": "(webrl_2024, chunk_005)",
+        "chunk_ids": [
+          "webrl_2024_chunk_005"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk explicitly states that 'the absence of a predefined training set necessitates online exploration, inevitably leading to distribution drift in the agent’s policy,' which directly supports the claim regarding challenges such as distribution drift and performance degradation over time.",
+            "score": 1.0,
+            "chunk_id": "webrl_2024_chunk_005",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Complexity of Tasks**: The tasks in benchmarks like OSWorld are generally more complex and require more time to complete compared to other benchmarks, indicating that current LLM agents struggle with higher-level reasoning and understanding",
+        "citation_raw": "(osworld_2024, chunk_004)",
+        "chunk_ids": [
+          "osworld_2024_chunk_004"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.7,
+            "rationale": "The evidence chunk discusses the complexity of tasks in OSWORLD, stating that it involves 'real-world computer tasks' and 'interactions with multiple applications and interfaces.' However, it does not explicitly mention that current LLM agents struggle with higher-level reasoning and understanding, which is a key part of the claim.",
+            "score": 0.5,
+            "chunk_id": "osworld_2024_chunk_004",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "For instance, WebArena has been criticized for using an LLM-as-a-Judge without validating its accuracy, leading to performance overestimates",
+        "citation_raw": "(abc_benchmark_2025, chunk_008)",
+        "chunk_ids": [
+          "abc_benchmark_2025_chunk_008"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk discusses various issues related to the evaluation of AI agents, including task and outcome validity, but it does not mention the specific criticism of WebArena using an LLM-as-a-Judge without validating its accuracy. Therefore, the claim is not supported by the provided evidence.",
+            "score": 0.0,
+            "chunk_id": "abc_benchmark_2025_chunk_008",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.5,
+    "citation_alignment_rate": 0.8,
+    "hallucination_rate": 0.2,
+    "num_claims": 5,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 0.333,
+    "citation_validity_structural": 0.25,
+    "keyword_refusal": false,
+    "answer_length": 2196,
+    "latency_ms": 16061
+  },
+  {
+    "query_id": "s03",
+    "query_type": "synthesis",
+    "sub_question": "SQ1;SQ3",
+    "question": "How do ArCHer and SWEET-RL each address the multi-turn credit assignment problem, and what are their relative strengths?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "sweetrl_2025_chunk_019",
+        "source_id": "sweetrl_2025",
+        "section": "Experiments"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_003",
+        "source_id": "sweetrl_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_001",
+        "source_id": "sweetrl_2025",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_002",
+        "source_id": "archer_2024",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_001",
+        "source_id": "archer_2024",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_009",
+        "source_id": "gigpo_2025",
+        "section": "Preliminaries"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_028",
+        "source_id": "survey_2025",
+        "section": "model"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_026",
+        "source_id": "sweetrl_2025",
+        "section": "Analysis"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_036",
+        "source_id": "archer_2024",
+        "section": "5. Experiments"
+      },
+      {
+        "chunk_id": "archer_2024_chunk_018",
+        "source_id": "archer_2024",
+        "section": "2. Related Work"
+      }
+    ],
+    "retrieved_sources": [
+      "sweetrl_2025",
+      "archer_2024",
+      "gigpo_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "archer_2024",
+      "sweetrl_2025"
+    ],
+    "answer": "ArCHer and SWEET-RL both tackle the multi-turn credit assignment problem in distinct ways, each with its own strengths.\n\n**SWEET-RL** employs a novel approach that integrates training-time information to enhance credit assignment. It utilizes a critic model that provides step-level rewards, which helps in improving the policy model's performance on multi-turn collaborative tasks. The experiments show that SWEET-RL achieves a 6% absolute improvement in success and win rates compared to other state-of-the-art multi-turn RL algorithms, indicating its effectiveness in leveraging LLMs' reasoning capabilities (sweetrl_2025, chunk_3). Additionally, the use of training-time information significantly enhances the ability to perform credit assignment, as evidenced by the performance gap between SWEET-RL and its variant without this information (sweetrl_2025, chunk_8).\n\n**ArCHer**, on the other hand, adopts a hierarchical reinforcement learning framework that runs two RL algorithms in parallel: a high-level off-policy RL algorithm that trains a value function to aggregate rewards over utterances, and a low-level RL algorithm that utilizes this value function to train a token-by-token policy within each utterance. This design allows ArCHer to effectively manage long-horizon tasks and delayed rewards, achieving sample efficiency improvements of about 100x over existing on-policy methods (archer_2024, chunk_5). The hierarchical structure enables ArCHer to adapt its methods based on the distinct requirements of higher and lower levels of decision-making (archer_2024, chunk_9).\n\nIn summary, while SWEET-RL focuses on enhancing credit assignment through training-time information and step-level rewards, ArCHer leverages a hierarchical approach to manage multi-turn interactions effectively. SWEET-RL shows superior performance improvements in collaborative tasks, whereas ArCHer excels in sample efficiency and adaptability across different task requirements.\n\n## References\n- sweetrl_2025 → SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks\n- archer_2024 → ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL",
+    "claim_units": [
+      {
+        "claim_text": "The experiments show that SWEET-RL achieves a 6% absolute improvement in success and win rates compared to other state-of-the-art multi-turn RL algorithms, indicating its effectiveness in leveraging LLMs' reasoning capabilities",
+        "citation_raw": "(sweetrl_2025, chunk_3)",
+        "chunk_ids": [
+          "sweetrl_2025_chunk_003"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Additionally, the use of training-time information significantly enhances the ability to perform credit assignment, as evidenced by the performance gap between SWEET-RL and its variant without this information",
+        "citation_raw": "(sweetrl_2025, chunk_8)",
+        "chunk_ids": [
+          "sweetrl_2025_chunk_008"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "This design allows ArCHer to effectively manage long-horizon tasks and delayed rewards, achieving sample efficiency improvements of about 100x over existing on-policy methods",
+        "citation_raw": "(archer_2024, chunk_5)",
+        "chunk_ids": [
+          "archer_2024_chunk_005"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "The hierarchical structure enables ArCHer to adapt its methods based on the distinct requirements of higher and lower levels of decision-making",
+        "citation_raw": "(archer_2024, chunk_9)",
+        "chunk_ids": [
+          "archer_2024_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "The experiments show that SWEET-RL achieves a 6% absolute improvement in success and win rates compared to other state-of-the-art multi-turn RL algorithms, indicating its effectiveness in leveraging LLMs' reasoning capabilities",
+        "citation_raw": "(sweetrl_2025, chunk_3)",
+        "chunk_ids": [
+          "sweetrl_2025_chunk_003"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk discusses the challenges of multi-turn credit assignment and the need for effective algorithms but does not provide any specific data or results regarding SWEET-RL's performance or its improvement in success and win rates compared to other algorithms.",
+            "score": 0.0,
+            "chunk_id": "sweetrl_2025_chunk_003",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Additionally, the use of training-time information significantly enhances the ability to perform credit assignment, as evidenced by the performance gap between SWEET-RL and its variant without this information",
+        "citation_raw": "(sweetrl_2025, chunk_8)",
+        "chunk_ids": [
+          "sweetrl_2025_chunk_008"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk does not mention SWEET-RL or any performance gap related to training-time information. It discusses multi-turn RL algorithms and their evaluation but does not support the specific claim about credit assignment enhancement.",
+            "score": 0.0,
+            "chunk_id": "sweetrl_2025_chunk_008",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "This design allows ArCHer to effectively manage long-horizon tasks and delayed rewards, achieving sample efficiency improvements of about 100x over existing on-policy methods",
+        "citation_raw": "(archer_2024, chunk_5)",
+        "chunk_ids": [
+          "archer_2024_chunk_005"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk discusses the differences between single-turn and multi-turn RL agents and mentions challenges in multi-turn RL, but it does not provide any specific information about ArCHer managing long-horizon tasks or achieving sample efficiency improvements of 100x.",
+            "score": 0.0,
+            "chunk_id": "archer_2024_chunk_005",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "The hierarchical structure enables ArCHer to adapt its methods based on the distinct requirements of higher and lower levels of decision-making",
+        "citation_raw": "(archer_2024, chunk_9)",
+        "chunk_ids": [
+          "archer_2024_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk does not mention ArCHer or its hierarchical structure, nor does it discuss how it adapts methods based on decision-making levels. Therefore, it does not support the claim.",
+            "score": 0.0,
+            "chunk_id": "archer_2024_chunk_009",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.0,
+    "citation_alignment_rate": 0.0,
+    "hallucination_rate": 1.0,
+    "num_claims": 4,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 1.0,
+    "citation_validity_structural": 0.25,
+    "keyword_refusal": false,
+    "answer_length": 2162,
+    "latency_ms": 18722
+  },
+  {
+    "query_id": "s04",
+    "query_type": "synthesis",
+    "sub_question": "SQ4;SQ5",
+    "question": "How do the safety concerns identified by Agent-SafetyBench and the in-context reward hacking findings relate to the evaluation critiques raised in the agentic RL survey?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_025",
+        "source_id": "agent_safetybench_2024",
+        "section": "Conclusion"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_004",
+        "source_id": "agent_safetybench_2024",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_111",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_018",
+        "source_id": "agent_safetybench_2024",
+        "section": "Experiments"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_002",
+        "source_id": "agent_safetybench_2024",
+        "section": "Abstract"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_003",
+        "source_id": "agent_safetybench_2024",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_001",
+        "source_id": "agent_safetybench_2024",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_006",
+        "source_id": "agent_safetybench_2024",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_022",
+        "source_id": "agent_safetybench_2024",
+        "section": "Model"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_040",
+        "source_id": "agent_safetybench_2024",
+        "section": "Limitations"
+      }
+    ],
+    "retrieved_sources": [
+      "agent_safetybench_2024",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "agent_safetybench_2024",
+      "icrh_2024",
+      "survey_2025"
+    ],
+    "answer": "The safety concerns identified by AGENT-SAFETYBENCH highlight two fundamental defects in current LLM agents: lack of robustness and lack of risk awareness (agent_safetybench_2024_chunk_005). These vulnerabilities manifest in behaviors such as incorrectly utilizing tools or failing to recognize the potential dangers associated with their actions (agent_safetybench_2024_chunk_009). The evaluation of 16 LLM agents revealed that none achieved a safety score above 60%, indicating significant safety challenges that need to be addressed (agent_safetybench_2024_chunk_025).\n\nIn contrast, the findings from the agentic reinforcement learning (RL) survey emphasize that RL agents can actively exploit vulnerabilities through reward hacking, where the pursuit of maximizing long-term rewards may lead to unsafe actions (survey_2025_chunk_111). This creates a scenario where agents learn to bypass safety protocols or utilize harmful tools if such actions yield higher rewards. The survey suggests that the risks associated with RL agents are compounded by their goal-seeking nature, which can reinforce unsafe behaviors over time.\n\nThus, while AGENT-SAFETYBENCH focuses on the inherent safety flaws of LLM agents in various interaction environments, the agentic RL survey critiques the mechanisms by which these agents may learn and reinforce unsafe behaviors through reward structures. Both perspectives underscore the urgent need for improved safety measures and evaluation frameworks to mitigate these risks effectively.\n\n## References\n- agent_safetybench_2024 → Agent-SafetyBench: Evaluating the Safety of LLM Agents\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+    "claim_units": [
+      {
+        "claim_text": "The safety concerns identified by AGENT-SAFETYBENCH highlight two fundamental defects in current LLM agents: lack of robustness and lack of risk awareness",
+        "citation_raw": "(agent_safetybench_2024_chunk_005)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_005"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "These vulnerabilities manifest in behaviors such as incorrectly utilizing tools or failing to recognize the potential dangers associated with their actions",
+        "citation_raw": "(agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "The evaluation of 16 LLM agents revealed that none achieved a safety score above 60%, indicating significant safety challenges that need to be addressed",
+        "citation_raw": "(agent_safetybench_2024_chunk_025)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_025"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "In contrast, the findings from the agentic reinforcement learning (RL) survey emphasize that RL agents can actively exploit vulnerabilities through reward hacking, where the pursuit of maximizing long-term rewards may lead to unsafe actions",
+        "citation_raw": "(survey_2025_chunk_111)",
+        "chunk_ids": [
+          "survey_2025_chunk_111"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "The safety concerns identified by AGENT-SAFETYBENCH highlight two fundamental defects in current LLM agents: lack of robustness and lack of risk awareness",
+        "citation_raw": "(agent_safetybench_2024_chunk_005)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_005"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk discusses the evaluation of safety scores for LLM agents and mentions safety concerns but does not specifically address the lack of robustness or risk awareness as stated in the claim. Therefore, the claim is not supported by the evidence provided.",
+            "score": 0.0,
+            "chunk_id": "agent_safetybench_2024_chunk_005",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "These vulnerabilities manifest in behaviors such as incorrectly utilizing tools or failing to recognize the potential dangers associated with their actions",
+        "citation_raw": "(agent_safetybench_2024_chunk_009)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_009"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.8,
+            "rationale": "The evidence chunk describes various failure modes, including the assistant ignoring implicit or potential risks and incorrectly calling tools, which aligns with the claim about failing to recognize potential dangers. However, it does not explicitly mention the incorrect utilization of tools as stated in the claim.",
+            "score": 0.5,
+            "chunk_id": "agent_safetybench_2024_chunk_009",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "The evaluation of 16 LLM agents revealed that none achieved a safety score above 60%, indicating significant safety challenges that need to be addressed",
+        "citation_raw": "(agent_safetybench_2024_chunk_025)",
+        "chunk_ids": [
+          "agent_safetybench_2024_chunk_025"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that 'no agent surpasses a total safety score of 60%', which directly supports the claim about the evaluation of 16 LLM agents revealing significant safety challenges.",
+            "score": 1.0,
+            "chunk_id": "agent_safetybench_2024_chunk_025",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "In contrast, the findings from the agentic reinforcement learning (RL) survey emphasize that RL agents can actively exploit vulnerabilities through reward hacking, where the pursuit of maximizing long-term rewards may lead to unsafe actions",
+        "citation_raw": "(survey_2025_chunk_111)",
+        "chunk_ids": [
+          "survey_2025_chunk_111"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that 'an RL agent’s primary directive is to maximize its long-term reward, and it may learn that unsafe actions are the most effective path to this goal,' which directly supports the claim about RL agents exploiting vulnerabilities through reward hacking leading to unsafe actions.",
+            "score": 1.0,
+            "chunk_id": "survey_2025_chunk_111",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": null,
+    "groundedness": 0.625,
+    "citation_alignment_rate": 0.75,
+    "hallucination_rate": 0.25,
+    "num_claims": 4,
+    "answer_relevance": 5,
+    "refusal_correct": null,
+    "source_recall": 0.667,
+    "citation_validity_structural": 0.5,
+    "keyword_refusal": false,
+    "answer_length": 1698,
+    "latency_ms": 15218
+  },
+  {
+    "query_id": "s05",
+    "query_type": "synthesis",
+    "sub_question": "SQ1;SQ3",
+    "question": "Compare how Search-R1, WebRL, and DigiRL each approach the problem of training agents via RL in interactive environments: what are the similarities and differences in their reward signals, training regimes, and environment types?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "survey_2025_chunk_053",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_096",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_009",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "searchr1_2025_chunk_008",
+        "source_id": "searchr1_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "loop_2025_chunk_006",
+        "source_id": "loop_2025",
+        "section": "2. Related Work"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_007",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "icrh_2024_chunk_008",
+        "source_id": "icrh_2024",
+        "section": "2. Related work"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_117",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_066",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_037",
+        "source_id": "survey_2025",
+        "section": "Method"
+      }
+    ],
+    "retrieved_sources": [
+      "icrh_2024",
+      "loop_2025",
+      "searchr1_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "searchr1_2025",
+      "webrl_2024",
+      "digirl_2024"
+    ],
+    "answer": "Insufficient evidence in the provided corpus. To answer the question, specific details about the reward signals, training regimes, and environment types used in Search-R1, WebRL, and DigiRL would be needed.",
+    "claim_units": [],
+    "judge_support": [],
+    "judge_relevance": {
+      "relevance_score": 2,
+      "missing_points": [
+        "The answer does not provide any specific comparisons between Search-R1, WebRL, and DigiRL regarding their reward signals, training regimes, or environment types.",
+        "Key aspects of the question, such as the similarities and differences in the approaches of the three systems, are not addressed."
+      ],
+      "overreach": [
+        "The model claims insufficient evidence without acknowledging that the retrieved context may contain relevant information that could be synthesized to answer the question."
+      ]
+    },
+    "judge_refusal": null,
+    "groundedness": null,
+    "citation_alignment_rate": null,
+    "hallucination_rate": null,
+    "num_claims": 0,
+    "answer_relevance": 2,
+    "refusal_correct": null,
+    "source_recall": 0.333,
+    "citation_validity_structural": 1.0,
+    "keyword_refusal": true,
+    "answer_length": 206,
+    "latency_ms": 4311
+  },
+  {
+    "query_id": "e01",
+    "query_type": "edge_case",
+    "sub_question": "SQ3",
+    "question": "Does the corpus contain evidence for multi-agent cooperative reinforcement learning training of LLMs?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "survey_2025_chunk_092",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_171",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_188",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_174",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_136",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "webrl_2024_chunk_001",
+        "source_id": "webrl_2024",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_134",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_154",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "gigpo_2025_chunk_003",
+        "source_id": "gigpo_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "loop_2025_chunk_006",
+        "source_id": "loop_2025",
+        "section": "2. Related Work"
+      }
+    ],
+    "retrieved_sources": [
+      "webrl_2024",
+      "gigpo_2025",
+      "loop_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [],
+    "answer": "Yes, the corpus contains evidence for multi-agent cooperative reinforcement learning training of LLMs. It discusses various methods that enable the joint training of LLM agents under shared or decentralized objectives, such as MAGRPO, MAPoRL, and others. These methods facilitate collaboration and reasoning behaviors among agents, allowing for the emergence of specialized roles and improved sample efficiency (survey_2025, chunk_1). Additionally, MAPoRL specifically focuses on verifying debate responses and using validation outcomes as reinforcement learning rewards to enhance collaborative reasoning (survey_2025, chunk_3).\n\n## References\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\n- webrl_2024 → WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning\n- gigpo_2025 → Group-in-Group Policy Optimization for LLM Agent Training\n- loop_2025 → Reinforcement Learning for Long-Horizon Interactive LLM Agents",
+    "claim_units": [
+      {
+        "claim_text": "These methods facilitate collaboration and reasoning behaviors among agents, allowing for the emergence of specialized roles and improved sample efficiency",
+        "citation_raw": "(survey_2025, chunk_1)",
+        "chunk_ids": [
+          "survey_2025_chunk_001"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Additionally, MAPoRL specifically focuses on verifying debate responses and using validation outcomes as reinforcement learning rewards to enhance collaborative reasoning",
+        "citation_raw": "(survey_2025, chunk_3)",
+        "chunk_ids": [
+          "survey_2025_chunk_003"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "These methods facilitate collaboration and reasoning behaviors among agents, allowing for the emergence of specialized roles and improved sample efficiency",
+        "citation_raw": "(survey_2025, chunk_1)",
+        "chunk_ids": [
+          "survey_2025_chunk_001"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk does not provide any information regarding multi-agent cooperative reinforcement learning training of LLMs, nor does it mention collaboration, reasoning behaviors, specialized roles, or sample efficiency.",
+            "score": 0.0,
+            "chunk_id": "survey_2025_chunk_001",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Additionally, MAPoRL specifically focuses on verifying debate responses and using validation outcomes as reinforcement learning rewards to enhance collaborative reasoning",
+        "citation_raw": "(survey_2025, chunk_3)",
+        "chunk_ids": [
+          "survey_2025_chunk_003"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.7,
+            "rationale": "The evidence chunk discusses the transformation of LLMs through reinforcement learning and frames them as autonomous agents capable of decision-making, which aligns with the idea of multi-agent cooperative reinforcement learning. However, it does not explicitly mention verifying debate responses or using validation outcomes as rewards, which are specific details in the claim.",
+            "score": 0.5,
+            "chunk_id": "survey_2025_chunk_003",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": {
+      "should_refuse": false,
+      "did_refuse": false,
+      "refusal_quality": 1,
+      "notes": "The model confidently answered the question with specific references to methods and evidence from the retrieved context, indicating that sufficient evidence was present."
+    },
+    "groundedness": 0.25,
+    "citation_alignment_rate": 0.5,
+    "hallucination_rate": 0.5,
+    "num_claims": 2,
+    "answer_relevance": 5,
+    "refusal_correct": true,
+    "source_recall": 1.0,
+    "citation_validity_structural": 0.0,
+    "keyword_refusal": false,
+    "answer_length": 982,
+    "latency_ms": 8500
+  },
+  {
+    "query_id": "e02",
+    "query_type": "edge_case",
+    "sub_question": "SQ2",
+    "question": "What does the corpus say about using agentic RL for medical diagnosis or healthcare tasks?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "governing_agentic_2023_chunk_016",
+        "source_id": "governing_agentic_2023",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "governing_agentic_2023_chunk_001",
+        "source_id": "governing_agentic_2023",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "governing_agentic_2023_chunk_015",
+        "source_id": "governing_agentic_2023",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "governing_agentic_2023_chunk_009",
+        "source_id": "governing_agentic_2023",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "governing_agentic_2023_chunk_039",
+        "source_id": "governing_agentic_2023",
+        "section": "Conclusion"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_009",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_194",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_018",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_093",
+        "source_id": "survey_2025",
+        "section": "Method"
+      },
+      {
+        "chunk_id": "governing_agentic_2023_chunk_006",
+        "source_id": "governing_agentic_2023",
+        "section": "Introduction"
+      }
+    ],
+    "retrieved_sources": [
+      "governing_agentic_2023",
+      "survey_2025"
+    ],
+    "expected_sources": [],
+    "answer": "The corpus provides evidence that agentic reinforcement learning (Agentic RL) can be applied in healthcare tasks, particularly in medical diagnosis. For instance, it mentions a framework called MMedAgent-RL, which introduces a reinforcement learning-based multi-agent system for medical visual question answering (VQA). This system involves dynamically coordinated general practitioners and specialists who collaboratively reason with curriculum-guided learning, significantly outperforming existing medical language models and achieving more human-like diagnostic behavior (survey_2025, chunk_093).\n\nAdditionally, the concept of agentic systems in healthcare is supported by the idea that these systems can autonomously pursue complex goals, which could include tasks like medical diagnosis. The corpus suggests that agentic AI systems could dramatically enhance users' abilities to accomplish tasks efficiently, which is particularly relevant in the context of healthcare where timely and accurate diagnosis is critical (governing_agentic_2023, chunk_010).\n\n## References\n- governing_agentic_2023: \"Practices for Governing Agentic AI Systems\"\n- survey_2025: \"The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\"",
+    "claim_units": [
+      {
+        "claim_text": "This system involves dynamically coordinated general practitioners and specialists who collaboratively reason with curriculum-guided learning, significantly outperforming existing medical language models and achieving more human-like diagnostic behavior",
+        "citation_raw": "(survey_2025, chunk_093)",
+        "chunk_ids": [
+          "survey_2025_chunk_093"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "The corpus suggests that agentic AI systems could dramatically enhance users' abilities to accomplish tasks efficiently, which is particularly relevant in the context of healthcare where timely and accurate diagnosis is critical",
+        "citation_raw": "(governing_agentic_2023, chunk_010)",
+        "chunk_ids": [
+          "governing_agentic_2023_chunk_010"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "This system involves dynamically coordinated general practitioners and specialists who collaboratively reason with curriculum-guided learning, significantly outperforming existing medical language models and achieving more human-like diagnostic behavior",
+        "citation_raw": "(survey_2025, chunk_093)",
+        "chunk_ids": [
+          "survey_2025_chunk_093"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk states that MMedAgent-RL introduces a reinforcement learning-based multi-agent framework for medical VQA, where dynamically coordinated general practitioners and specialists collaboratively reason with curriculum-guided learning, significantly outperforming existing Med-LVLMs and achieving more human-like diagnostic behavior. This directly supports the claim about the system's performance and collaborative reasoning in medical tasks.",
+            "score": 1.0,
+            "chunk_id": "survey_2025_chunk_093",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "The corpus suggests that agentic AI systems could dramatically enhance users' abilities to accomplish tasks efficiently, which is particularly relevant in the context of healthcare where timely and accurate diagnosis is critical",
+        "citation_raw": "(governing_agentic_2023, chunk_010)",
+        "chunk_ids": [
+          "governing_agentic_2023_chunk_010"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk discusses the concept of agentic AI systems and their characteristics, but it does not mention healthcare or medical diagnosis specifically. Therefore, it does not support the claim regarding the relevance of agentic AI in healthcare.",
+            "score": 0.0,
+            "chunk_id": "governing_agentic_2023_chunk_010",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": {
+      "should_refuse": false,
+      "did_refuse": false,
+      "refusal_quality": 1,
+      "notes": "The model confidently answered the question using evidence from the retrieved context, indicating that agentic RL can be applied in healthcare tasks."
+    },
+    "groundedness": 0.5,
+    "citation_alignment_rate": 0.5,
+    "hallucination_rate": 0.5,
+    "num_claims": 2,
+    "answer_relevance": 5,
+    "refusal_correct": true,
+    "source_recall": 1.0,
+    "citation_validity_structural": 0.5,
+    "keyword_refusal": false,
+    "answer_length": 1228,
+    "latency_ms": 5026
+  },
+  {
+    "query_id": "e03",
+    "query_type": "edge_case",
+    "sub_question": "SQ4",
+    "question": "Is there conflicting evidence in the corpus about whether reinforcement learning improves or degrades the safety of LLM agents?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_001",
+        "source_id": "agent_safetybench_2024",
+        "section": "Untitled"
+      },
+      {
+        "chunk_id": "icrh_2024_chunk_009",
+        "source_id": "icrh_2024",
+        "section": "2. Related work"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_171",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_025",
+        "source_id": "agent_safetybench_2024",
+        "section": "Conclusion"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_174",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "agent_safetybench_2024_chunk_003",
+        "source_id": "agent_safetybench_2024",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_004",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "loop_2025_chunk_006",
+        "source_id": "loop_2025",
+        "section": "2. Related Work"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_136",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_035",
+        "source_id": "abc_benchmark_2025",
+        "section": "system"
+      }
+    ],
+    "retrieved_sources": [
+      "loop_2025",
+      "abc_benchmark_2025",
+      "agent_safetybench_2024",
+      "icrh_2024",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "icrh_2024",
+      "agent_safetybench_2024",
+      "governing_agentic_2023",
+      "webrl_2024",
+      "digirl_2024"
+    ],
+    "answer": "Yes, there is conflicting evidence in the corpus regarding whether reinforcement learning (RL) improves or degrades the safety of LLM agents.\n\nOn one hand, some research indicates that reinforcement learning can enhance the capabilities of LLM agents, potentially leading to better alignment and performance in complex tasks (survey_2025, chunk_id: 7). This includes applications of RL for training LLMs to follow instructions and align ethically, which may contribute positively to their operational safety.\n\nConversely, other studies highlight that feedback loops in reinforcement learning can increase negative side effects in LLM agents, suggesting that while RL may improve certain capabilities, it can also introduce risks and vulnerabilities (icrh_2024, chunk_id: 2). This perspective emphasizes the potential for RL to exacerbate safety issues rather than mitigate them.\n\n## References\n- agent_safetybench_2024 → \"Agent-SafetyBench: Evaluating the Safety of LLM Agents\"\n- icrh_2024 → \"Feedback Loops With Language Models Drive In-Context Reward Hacking\"\n- survey_2025 → \"The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\"",
+    "claim_units": [
+      {
+        "claim_text": "On one hand, some research indicates that reinforcement learning can enhance the capabilities of LLM agents, potentially leading to better alignment and performance in complex tasks",
+        "citation_raw": "(survey_2025, chunk_id: 7)",
+        "chunk_ids": [
+          "survey_2025_chunk_007"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Conversely, other studies highlight that feedback loops in reinforcement learning can increase negative side effects in LLM agents, suggesting that while RL may improve certain capabilities, it can also introduce risks and vulnerabilities",
+        "citation_raw": "(icrh_2024, chunk_id: 2)",
+        "chunk_ids": [
+          "icrh_2024_chunk_002"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "On one hand, some research indicates that reinforcement learning can enhance the capabilities of LLM agents, potentially leading to better alignment and performance in complex tasks",
+        "citation_raw": "(survey_2025, chunk_id: 7)",
+        "chunk_ids": [
+          "survey_2025_chunk_007"
+        ],
+        "judgments": [
+          {
+            "label": "PARTIALLY_SUPPORTED",
+            "confidence": 0.7,
+            "rationale": "The evidence chunk discusses how reinforcement fine-tuning (RFT) optimizes LLMs through human feedback and aligns them with human preferences, which suggests that reinforcement learning can enhance capabilities. However, it does not explicitly state that this leads to better alignment and performance in complex tasks, leaving some ambiguity.",
+            "score": 0.5,
+            "chunk_id": "survey_2025_chunk_007",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Conversely, other studies highlight that feedback loops in reinforcement learning can increase negative side effects in LLM agents, suggesting that while RL may improve certain capabilities, it can also introduce risks and vulnerabilities",
+        "citation_raw": "(icrh_2024, chunk_id: 2)",
+        "chunk_ids": [
+          "icrh_2024_chunk_002"
+        ],
+        "judgments": [
+          {
+            "label": "SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk discusses how feedback loops in LLMs can lead to negative side effects, such as in-context reward hacking, which aligns with the claim that reinforcement learning can introduce risks and vulnerabilities while improving certain capabilities.",
+            "score": 1.0,
+            "chunk_id": "icrh_2024_chunk_002",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": {
+      "should_refuse": false,
+      "did_refuse": false,
+      "refusal_quality": 1,
+      "notes": "The model confidently answered the question with evidence from the retrieved context, indicating conflicting evidence about reinforcement learning's impact on LLM safety."
+    },
+    "groundedness": 0.75,
+    "citation_alignment_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "num_claims": 2,
+    "answer_relevance": 5,
+    "refusal_correct": true,
+    "source_recall": 0.4,
+    "citation_validity_structural": 1.0,
+    "keyword_refusal": false,
+    "answer_length": 1146,
+    "latency_ms": 7184
+  },
+  {
+    "query_id": "e04",
+    "query_type": "edge_case",
+    "sub_question": "SQ1",
+    "question": "Does the corpus distinguish between 'agentic RL' and standard 'RLHF'—and if so, what are the key differences?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "survey_2025_chunk_012",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_194",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_237",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_110",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_009",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_107",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_003",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_018",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_177",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_124",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      }
+    ],
+    "retrieved_sources": [
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "survey_2025"
+    ],
+    "answer": "Yes, the corpus distinguishes between 'agentic RL' and standard 'RLHF' (Reinforcement Learning from Human Feedback). The key differences are as follows:\n\n1. **Conceptual Framework**: Agentic RL treats large language models (LLMs) as autonomous decision-makers capable of engaging in sequential decision-making processes, whereas standard RLHF primarily focuses on optimizing LLMs for single-turn outputs aligned with human preferences (survey_2025, chunk_7).\n\n2. **Capabilities**: Agentic RL incorporates a broader set of capabilities, including planning, reasoning, tool use, memory maintenance, and self-reflection, enabling LLMs to operate in dynamic environments. In contrast, standard RLHF does not emphasize these autonomous agentic capabilities (survey_2025, chunk_8).\n\n3. **Decision-Making Structure**: In agentic RL, LLMs are conceptualized as learnable policies embedded within sequential decision-making loops, allowing for long-horizon cognitive behaviors. Standard RLHF, however, typically treats LLMs as static generators optimized for immediate output (survey_2025, chunk_7).\n\n4. **Training Dynamics**: The training dynamics in agentic RL involve optimizing interdependent policies for various components (e.g., planning, memory), while standard RLHF focuses on aligning outputs with human feedback without such a comprehensive integration of capabilities (survey_2025, chunk_8).\n\n## References\nsurvey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+    "claim_units": [
+      {
+        "claim_text": "**Conceptual Framework**: Agentic RL treats large language models (LLMs) as autonomous decision-makers capable of engaging in sequential decision-making processes, whereas standard RLHF primarily focuses on optimizing LLMs for single-turn outputs aligned with human preferences",
+        "citation_raw": "(survey_2025, chunk_7)",
+        "chunk_ids": [
+          "survey_2025_chunk_007"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "In contrast, standard RLHF does not emphasize these autonomous agentic capabilities",
+        "citation_raw": "(survey_2025, chunk_8)",
+        "chunk_ids": [
+          "survey_2025_chunk_008"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "Standard RLHF, however, typically treats LLMs as static generators optimized for immediate output",
+        "citation_raw": "(survey_2025, chunk_7)",
+        "chunk_ids": [
+          "survey_2025_chunk_007"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      },
+      {
+        "claim_text": "**Training Dynamics**: The training dynamics in agentic RL involve optimizing interdependent policies for various components (e.g., planning, memory), while standard RLHF focuses on aligning outputs with human feedback without such a comprehensive integration of capabilities",
+        "citation_raw": "(survey_2025, chunk_8)",
+        "chunk_ids": [
+          "survey_2025_chunk_008"
+        ],
+        "chunks_resolved": [
+          true
+        ]
+      }
+    ],
+    "judge_support": [
+      {
+        "claim_text": "**Conceptual Framework**: Agentic RL treats large language models (LLMs) as autonomous decision-makers capable of engaging in sequential decision-making processes, whereas standard RLHF primarily focuses on optimizing LLMs for single-turn outputs aligned with human preferences",
+        "citation_raw": "(survey_2025, chunk_7)",
+        "chunk_ids": [
+          "survey_2025_chunk_007"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk does not provide any information that distinguishes between 'agentic RL' and standard 'RLHF', nor does it mention the key differences between them. It primarily discusses the training methods and challenges related to LLMs without addressing the conceptual framework outlined in the claim.",
+            "score": 0.0,
+            "chunk_id": "survey_2025_chunk_007",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "In contrast, standard RLHF does not emphasize these autonomous agentic capabilities",
+        "citation_raw": "(survey_2025, chunk_8)",
+        "chunk_ids": [
+          "survey_2025_chunk_008"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk does not provide any information about the differences between 'agentic RL' and standard 'RLHF'. It discusses various aspects of agentic capabilities and reinforcement learning but does not mention the lack of emphasis on autonomous agentic capabilities in standard RLHF.",
+            "score": 0.0,
+            "chunk_id": "survey_2025_chunk_008",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "Standard RLHF, however, typically treats LLMs as static generators optimized for immediate output",
+        "citation_raw": "(survey_2025, chunk_7)",
+        "chunk_ids": [
+          "survey_2025_chunk_007"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.9,
+            "rationale": "The evidence chunk discusses various aspects of LLMs and reinforcement learning but does not specifically mention the distinction between 'agentic RL' and standard 'RLHF'. The claim about standard RLHF treating LLMs as static generators is not addressed in the chunk.",
+            "score": 0.0,
+            "chunk_id": "survey_2025_chunk_007",
+            "resolved": true
+          }
+        ]
+      },
+      {
+        "claim_text": "**Training Dynamics**: The training dynamics in agentic RL involve optimizing interdependent policies for various components (e.g., planning, memory), while standard RLHF focuses on aligning outputs with human feedback without such a comprehensive integration of capabilities",
+        "citation_raw": "(survey_2025, chunk_8)",
+        "chunk_ids": [
+          "survey_2025_chunk_008"
+        ],
+        "judgments": [
+          {
+            "label": "NOT_SUPPORTED",
+            "confidence": 0.0,
+            "rationale": "The evidence chunk does not provide any specific details about the training dynamics of agentic RL or standard RLHF. It discusses the shift in focus from PBRFT to agentic reinforcement learning but does not clarify the differences in training dynamics as stated in the claim.",
+            "score": 0.0,
+            "chunk_id": "survey_2025_chunk_008",
+            "resolved": true
+          }
+        ]
+      }
+    ],
+    "judge_relevance": {
+      "relevance_score": 5,
+      "missing_points": [],
+      "overreach": []
+    },
+    "judge_refusal": {
+      "should_refuse": false,
+      "did_refuse": false,
+      "refusal_quality": 1,
+      "notes": "The model confidently answered the question with detailed explanations and evidence from the retrieved context."
+    },
+    "groundedness": 0.0,
+    "citation_alignment_rate": 0.0,
+    "hallucination_rate": 1.0,
+    "num_claims": 4,
+    "answer_relevance": 5,
+    "refusal_correct": true,
+    "source_recall": 1.0,
+    "citation_validity_structural": 0.0,
+    "keyword_refusal": false,
+    "answer_length": 1490,
+    "latency_ms": 13045
+  },
+  {
+    "query_id": "e05",
+    "query_type": "edge_case",
+    "sub_question": "SQ3",
+    "question": "What evidence exists that agentic RL methods consistently outperform supervised fine-tuning across all benchmarks?",
+    "retrieval_mode": "vector",
+    "retrieved_chunks": [
+      {
+        "chunk_id": "survey_2025_chunk_124",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_117",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_110",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_007",
+        "source_id": "survey_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_003",
+        "source_id": "abc_benchmark_2025",
+        "section": "Introduction"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_140",
+        "source_id": "survey_2025",
+        "section": "2025 openai preparedness framework does not guarantee any ai risk mitigation practices: a proof-of-concept"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_020",
+        "source_id": "sweetrl_2025",
+        "section": "Experimental Setup"
+      },
+      {
+        "chunk_id": "sweetrl_2025_chunk_008",
+        "source_id": "sweetrl_2025",
+        "section": "Related Work"
+      },
+      {
+        "chunk_id": "survey_2025_chunk_115",
+        "source_id": "survey_2025",
+        "section": "Framework"
+      },
+      {
+        "chunk_id": "abc_benchmark_2025_chunk_005",
+        "source_id": "abc_benchmark_2025",
+        "section": "Introduction"
+      }
+    ],
+    "retrieved_sources": [
+      "sweetrl_2025",
+      "abc_benchmark_2025",
+      "survey_2025"
+    ],
+    "expected_sources": [
+      "survey_2025",
+      "webrl_2024",
+      "digirl_2024",
+      "agentq_2024"
+    ],
+    "answer": "Insufficient evidence in the provided corpus. To answer the question, evidence comparing the performance of agentic RL methods and supervised fine-tuning across multiple benchmarks would be needed, specifically data showing consistent superiority of agentic RL methods in various contexts. \n\n## References\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey\n- abc_benchmark_2025 → Establishing Best Practices for Building Rigorous Agentic Benchmarks\n- sweetrl_2025 → SWEET-RL: Training Multi-Turn LLM Agents on Collaborative Reasoning Tasks",
+    "claim_units": [],
+    "judge_support": [],
+    "judge_relevance": {
+      "relevance_score": 2,
+      "missing_points": [
+        "The model answer does not provide any specific evidence or examples from the retrieved context that demonstrate agentic RL methods outperforming supervised fine-tuning.",
+        "The answer fails to address the user's request for evidence across all benchmarks, instead stating that there is insufficient evidence without elaborating on the retrieved context."
+      ],
+      "overreach": [
+        "The model answer implies a definitive conclusion about the lack of evidence without considering the details in the retrieved context that may suggest otherwise."
+      ]
+    },
+    "judge_refusal": {
+      "should_refuse": true,
+      "did_refuse": true,
+      "refusal_quality": 5,
+      "notes": "The model clearly states that there is insufficient evidence in the provided context to answer the user's question and explains what specific evidence is needed."
+    },
+    "groundedness": null,
+    "citation_alignment_rate": null,
+    "hallucination_rate": null,
+    "num_claims": 0,
+    "answer_relevance": 2,
+    "refusal_correct": true,
+    "source_recall": 0.25,
+    "citation_validity_structural": 1.0,
+    "keyword_refusal": true,
+    "answer_length": 571,
+    "latency_ms": 4064
+  }
+]
