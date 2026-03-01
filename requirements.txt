@@ -7,3 +7,6 @@ tiktoken==0.8.0
 python-dotenv==1.0.1
 numpy==1.26.4
 tqdm==4.67.1
+streamlit==1.54.0
+pandas==2.3.3
+fpdf2==2.8.7

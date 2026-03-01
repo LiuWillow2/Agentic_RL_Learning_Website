@@ -56,3 +56,29 @@
 !report/phase 1 handin/**
 !report/phase 2 handin/
 !report/phase 2 handin/**
+
+# --- Phase 3: Streamlit app (UI) ---
+!src/app/
+!src/app/**
+
+# --- Phase 3: AI usage disclosure ---
+!AI_USAGE_DISCLOSURE.md
+
+# --- Phase 3: outputs (artifacts / exports / threads) ---
+!outputs/threads/
+!outputs/threads/.gitkeep
+!outputs/threads/*.json
+
+!outputs/artifacts/
+!outputs/artifacts/.gitkeep
+!outputs/artifacts/*.md
+!outputs/artifacts/*.json
+
+!outputs/exports/
+!outputs/exports/.gitkeep
+!outputs/exports/*.md
+!outputs/exports/*.csv
+!outputs/exports/*.pdf
+
+!outputs/eval/
+!outputs/eval/.gitkeep

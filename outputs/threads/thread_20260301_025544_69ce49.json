@@ -1,0 +1,120 @@
+{
+  "thread_id": "thread_20260301_025544_69ce49",
+  "created_at": "2026-03-01T02:55:44.231013+00:00",
+  "query": "What is GRPO, and how does it differ from PPO?",
+  "mode": "hybrid",
+  "top_k": 10,
+  "retrieved": [
+    {
+      "chunk_id": "searchr1_2025_chunk_025",
+      "source_id": "searchr1_2025",
+      "section": "Analysis",
+      "retrieval_score": 0.028778,
+      "retrieval_rank": 1,
+      "snippet": "5.1 Different RL methods: PPO vs. GRPO We evaluate SEARCH-R1 using both PPO and GRPO as the base RL method, conducting experiments on Qwen2.5-3B/7B models. The training dynamics comparison is presented in Figure 2(a) and the evaluation results are presented in Table 3, revealing the following insights: (1) GRPO converges faster than PPO across all cases. This is because PPO relies on a critic model, which requires s…"
+    },
+    {
+      "chunk_id": "searchr1_2025_chunk_037",
+      "source_id": "searchr1_2025",
+      "section": "Methods",
+      "retrieval_score": 0.027584,
+      "retrieval_rank": 2,
+      "snippet": "s. The instruction model converges faster and starts from a better initial performance. However, the final performance of both models is very similar. F Comparison of PPO and GRPO in SEARCH-R1 We assess the effectiveness of SEARCH-R1 under two reinforcement learning algorithms: PPO and GRPO, using both Qwen2.5-3B and Qwen2.5-7B as the underlying models. Figure 5 illustrates the training dynamics. Our analysis yields…"
+    },
+    {
+      "chunk_id": "grpo_2024_chunk_031",
+      "source_id": "grpo_2024",
+      "section": "Model",
+      "retrieval_score": 0.027367,
+      "retrieval_rank": 3,
+      "snippet": "⊕ 𝐾𝐾𝐾𝐾 𝐾𝐾𝐾𝐾 Group Computation Figure 4 | Demonstration of PPO and our GRPO. GRPO foregoes the value model, instead estimating the baseline from group scores, significantly reducing training resources. on the rewards {𝑟≥𝑡} and a learned value function 𝑉𝜓. Thus, in PPO, a value function needs to be trained alongside the policy model and to mitigate over-optimization of the reward model, the standard approach is to add…"
+    },
+    {
+      "chunk_id": "searchr1_2025_chunk_013",
+      "source_id": "searchr1_2025",
+      "section": "Model",
+      "retrieval_score": 0.026838,
+      "retrieval_rank": 4,
+      "snippet": "{r≥t} and a learned value function Vϕ. 4 Published as a conference paper at COLM 2025 GRPO with Search Engine. To improve policy optimization stability and avoid the need for an additional value function approximation, Group Relative Policy Optimization (GRPO) is introduced in Shao et al. (2024). GRPO differs from PPO by leveraging the average reward of multiple sampled outputs as a baseline rather than relying on a…"
+    },
+    {
+      "chunk_id": "survey_2025_chunk_020",
+      "source_id": "survey_2025",
+      "section": "Method",
+      "retrieval_score": 0.016393,
+      "retrieval_rank": 5,
+      "snippet": "PO (Yu et al., 2025e) Surrogate of GRPO’s Decoupled clip and dynamic sampling GSPO (Zheng et al., 2025a) Surrogate of GRPO’s Define the importance ratio based on sequence likeli- hood and performs sequence-level clipping, rewarding, and optimization GMPO (Zhao et al., 2025f) Surrogate of GRPO’s Geometric mean of token-level rewards ProRL (Liu et al., 2025h) Same as GRPO’s Reference policy reset Posterior-GRPO (Fan e…"
+    },
+    {
+      "chunk_id": "loop_2025_chunk_016",
+      "source_id": "loop_2025",
+      "section": "3. Preliminaries",
+      "retrieval_score": 0.016393,
+      "retrieval_rank": 6,
+      "snippet": "(Eq. 5). We randomly shuffle trajectories irrespective of their initial state-context pair (s0, c). This process is summarized in Algorithm 1. PPO with tokens, trajectories, and turns. In Line 9 of Algorithm 1, we experiment with per-token (Eq. 5), per- trajectory (Eq. 4), or per-turn importance weights (Figure 2). 4 Reinforcement Learning for Long-Horizon Interactive LLM Agents LOOP as REINFORCE Leave-One-Out (Ahma…"
+    },
+    {
+      "chunk_id": "searchr1_2025_chunk_038",
+      "source_id": "searchr1_2025",
+      "section": "Method",
+      "retrieval_score": 0.016129,
+      "retrieval_rank": 7,
+      "snippet": "NQ TriviaQA PopQA HotpotQA 2wiki Musique Bamboogle Avg. Qwen2.5-7b-Base SEARCH-R1 w. mask 0.480 0.638 0.457 0.433 0.382 0.196 0.432 0.431 SEARCH-R1 w.o. mask 0.388 0.567 0.391 0.325 0.321 0.108 0.304 0.343 Qwen2.5-3b-Base SEARCH-R1 w. mask 0.406 0.587 0.435 0.284 0.273 0.049 0.088 0.303 SEARCH-R1 w.o. mask 0.346 0.484 0.365 0.241 0.244 0.053 0.104 0.262 that PPO relies on a separate value function (critic), which re…"
+    },
+    {
+      "chunk_id": "grpo_2024_chunk_006",
+      "source_id": "grpo_2024",
+      "section": "1. Introduction",
+      "retrieval_score": 0.016129,
+      "retrieval_rank": 8,
+      "snippet": "), indicating the number of parameters is not the only key factor in mathematical reasoning capability. A smaller model pre-trained on high-quality data could achieve strong performance as well. • We share our findings from math training experiments. Code training prior to math training improves models’ ability to solve mathematical problems both with and without tool use. This offers a partial answer to the long-st…"
+    },
+    {
+      "chunk_id": "searchr1_2025_chunk_042",
+      "source_id": "searchr1_2025",
+      "section": "Method",
+      "retrieval_score": 0.015873,
+      "retrieval_rank": 9,
+      "snippet": "and stability in GRPO training. 0 100 200 300 400 500 Step 0.0 0.1 0.2 0.3 0.4 0.5 Train Reward size=5 size=3 size=1 Figure 7: The training dynamics of SEARCH-R1 (GRPO) with different group size. (LLM: Qwen2.5-7b-base) 19 Published as a conference paper at COLM 2025 Table 8: The group size study of SEARCH-R1 (GRPO) on seven datasets. (LLM: Qwen2.5-7b- base)"
+    },
+    {
+      "chunk_id": "grpo_2024_chunk_030",
+      "source_id": "grpo_2024",
+      "section": "Model",
+      "retrieval_score": 0.015625,
+      "retrieval_rank": 10,
+      "snippet": "PPO GRPO Trained Models Frozen Models"
+    }
+  ],
+  "answer": "Group Relative Policy Optimization (GRPO) is a reinforcement learning algorithm designed to optimize the training of language models by estimating the baseline from group scores rather than relying on a separate value function, which is a characteristic of Proximal Policy Optimization (PPO) (grpo_2024, chunk_8). This approach significantly reduces the computational resources required for training (grpo_2024, chunk_8).\n\nThe key differences between GRPO and PPO are as follows:\n\n1. **Value Function**: GRPO does not use a critic model (value function) like PPO does. Instead, it estimates the baseline from the average reward of multiple sampled outputs (grpo_2024, chunk_4). This eliminates the need for an additional model, reducing memory and computational burden (grpo_2024, chunk_3).\n\n2. **Convergence Speed**: GRPO converges faster than PPO due to its lack of reliance on a critic model, which requires an initial warm-up phase before effective training can begin (searchr1_2025, chunk_7).\n\n3. **Training Stability**: While GRPO may experience reward collapse during extended training, PPO tends to provide more stable training behavior (searchr1_2025, chunk_7). \n\n4. **Final Performance**: Despite the differences in convergence speed and stability, both GRPO and PPO achieve comparable final training rewards, indicating that both methods are effective for optimizing language models (searchr1_2025, chunk_7).\n\n## References\n- grpo_2024 → DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models\n- searchr1_2025 → Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
+  "citations_valid": [
+    {
+      "chunk_id": "grpo_2024_chunk_008",
+      "source_id": "grpo_2024",
+      "citation_raw": "(grpo_2024, chunk 8)",
+      "resolved": true,
+      "manifest_ok": true
+    },
+    {
+      "chunk_id": "grpo_2024_chunk_004",
+      "source_id": "grpo_2024",
+      "citation_raw": "(grpo_2024, chunk 4)",
+      "resolved": true,
+      "manifest_ok": true
+    },
+    {
+      "chunk_id": "grpo_2024_chunk_003",
+      "source_id": "grpo_2024",
+      "citation_raw": "(grpo_2024, chunk 3)",
+      "resolved": true,
+      "manifest_ok": true
+    }
+  ],
+  "citations_invalid": [],
+  "artifact_refs": [
+    "evidence_table_20260301_025250",
+    "/Users/sunny/Documents/z研二上半学期/95864 AI model/assignment1/outputs/artifacts/evidence_table_20260301_025250.json",
+    "/Users/sunny/Documents/z研二上半学期/95864 AI model/assignment1/outputs/artifacts/evidence_table_20260301_025250.md"
+  ],
+  "export_refs": []
+}

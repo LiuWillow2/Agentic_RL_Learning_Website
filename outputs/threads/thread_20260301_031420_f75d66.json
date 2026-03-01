@@ -1,0 +1,113 @@
+{
+  "thread_id": "thread_20260301_031420_f75d66",
+  "created_at": "2026-03-01T03:14:20.099826+00:00",
+  "query": "How is GRPO differ from PPO?",
+  "mode": "hybrid",
+  "top_k": 10,
+  "retrieved": [
+    {
+      "chunk_id": "searchr1_2025_chunk_025",
+      "source_id": "searchr1_2025",
+      "section": "Analysis",
+      "retrieval_score": 0.029851,
+      "retrieval_rank": 1,
+      "snippet": "5.1 Different RL methods: PPO vs. GRPO We evaluate SEARCH-R1 using both PPO and GRPO as the base RL method, conducting experiments on Qwen2.5-3B/7B models. The training dynamics comparison is presented in Figure 2(a) and the evaluation results are presented in Table 3, revealing the following insights: (1) GRPO converges faster than PPO across all cases. This is because PPO relies on a critic model, which requires s…"
+    },
+    {
+      "chunk_id": "searchr1_2025_chunk_037",
+      "source_id": "searchr1_2025",
+      "section": "Methods",
+      "retrieval_score": 0.028205,
+      "retrieval_rank": 2,
+      "snippet": "s. The instruction model converges faster and starts from a better initial performance. However, the final performance of both models is very similar. F Comparison of PPO and GRPO in SEARCH-R1 We assess the effectiveness of SEARCH-R1 under two reinforcement learning algorithms: PPO and GRPO, using both Qwen2.5-3B and Qwen2.5-7B as the underlying models. Figure 5 illustrates the training dynamics. Our analysis yields…"
+    },
+    {
+      "chunk_id": "searchr1_2025_chunk_013",
+      "source_id": "searchr1_2025",
+      "section": "Model",
+      "retrieval_score": 0.028191,
+      "retrieval_rank": 3,
+      "snippet": "{r≥t} and a learned value function Vϕ. 4 Published as a conference paper at COLM 2025 GRPO with Search Engine. To improve policy optimization stability and avoid the need for an additional value function approximation, Group Relative Policy Optimization (GRPO) is introduced in Shao et al. (2024). GRPO differs from PPO by leveraging the average reward of multiple sampled outputs as a baseline rather than relying on a…"
+    },
+    {
+      "chunk_id": "grpo_2024_chunk_031",
+      "source_id": "grpo_2024",
+      "section": "Model",
+      "retrieval_score": 0.027109,
+      "retrieval_rank": 4,
+      "snippet": "⊕ 𝐾𝐾𝐾𝐾 𝐾𝐾𝐾𝐾 Group Computation Figure 4 | Demonstration of PPO and our GRPO. GRPO foregoes the value model, instead estimating the baseline from group scores, significantly reducing training resources. on the rewards {𝑟≥𝑡} and a learned value function 𝑉𝜓. Thus, in PPO, a value function needs to be trained alongside the policy model and to mitigate over-optimization of the reward model, the standard approach is to add…"
+    },
+    {
+      "chunk_id": "searchr1_2025_chunk_039",
+      "source_id": "searchr1_2025",
+      "section": "Method",
+      "retrieval_score": 0.026387,
+      "retrieval_rank": 5,
+      "snippet": "(b) Qwen2.5-3b-it 0 100 200 300 400 500 Step 0.1 0.2 0.3 0.4 0.5 Train Reward PPO GRPO (c) Qwen2.5-7b-base 0 50 100 150 200 250 300 Step 0.1 0.2 0.3 0.4 0.5 Train Reward PPO GRPO (d) Qwen2.5-7b-it Figure 5: Training dynamics of SEARCH-R1 with PPO and GRPO as the base RL method across four LLMs. GRPO generally converges faster but may exhibit instability after trained for a number of steps, whereas PPO provides more…"
+    },
+    {
+      "chunk_id": "loop_2025_chunk_011",
+      "source_id": "loop_2025",
+      "section": "3. Preliminaries",
+      "retrieval_score": 0.026334,
+      "retrieval_rank": 6,
+      "snippet": "that allows an updated policy to deviate from the sampling policy within a certain trust region (Schulman et al., 2017). It relies on an importance-weighted estimate of the MDP objective: Lbandit θ (c)=Ex∼pψ(·|c) \u0014 min \u0012pθ(x|c) pψ(x|c)A(c,x), gϵ(A(c,x)) \u0013\u0015 (4) where gϵ(A) = A + ϵ|A| and pψ is a sampling policy. In the on-policy setting, pψ = pθ, the PPO objective reduces to the original MDP objective in Eq. 1, and i…"
+    },
+    {
+      "chunk_id": "loop_2025_chunk_012",
+      "source_id": "loop_2025",
+      "section": "3. Preliminaries",
+      "retrieval_score": 0.024481,
+      "retrieval_rank": 7,
+      "snippet": "�. (5) Per-action (per-token) importance weights are generally more stable as the learned policy pθ drifts from the sam- pling policy pψ. With a per-trajectory importance weight (Eq. 4), a change in a single token’s probability may stop the gradient update for the entire trajectory. With a per-token importance weight (Eq. 5), a change in a single token’s probability only influences its own gradient. PPO generally us…"
+    },
+    {
+      "chunk_id": "loop_2025_chunk_024",
+      "source_id": "loop_2025",
+      "section": "Algorithm",
+      "retrieval_score": 0.02439,
+      "retrieval_rank": 8,
+      "snippet": "2.5-32B-Instruct) by 81% 3GRPO allows for off-policy updates in theory but is imple- mented strictly on-policy (Sec.4.2 of Shao et al. (2024)). relative on Test-N and by 117% on Test-C. We improve over the much larger OpenAI o1 model by 15% on Test-N and by 24% on Test-C. All fine-tuning methods improve performance considerably over the base model. One or more variants of each SFT, DPO, and RL are able to achieve a…"
+    },
+    {
+      "chunk_id": "loop_2025_chunk_015",
+      "source_id": "loop_2025",
+      "section": "3. Preliminaries",
+      "retrieval_score": 0.023393,
+      "retrieval_rank": 9,
+      "snippet": "part of the environment response). Let I(s0, x) ∈{0, 1} denote an indicator of trajectories with consistent API responses for an initial state s0. The distribution over trajectories is then ρθ(x|s0, c) := I(s0, x) T Y t∈a(x) pθ(xt|c, x1:t−1). (6) The goal of an agent pθ is to maximize its expected return: Lθ(s0, c) = Ex∼ρθ(·|s0,c) [R(s0, c, x)] . (7) When rollouts are sampled from ρψ (i.e. using a different LLM pψ),…"
+    },
+    {
+      "chunk_id": "searchr1_2025_chunk_038",
+      "source_id": "searchr1_2025",
+      "section": "Method",
+      "retrieval_score": 0.016393,
+      "retrieval_rank": 10,
+      "snippet": "NQ TriviaQA PopQA HotpotQA 2wiki Musique Bamboogle Avg. Qwen2.5-7b-Base SEARCH-R1 w. mask 0.480 0.638 0.457 0.433 0.382 0.196 0.432 0.431 SEARCH-R1 w.o. mask 0.388 0.567 0.391 0.325 0.321 0.108 0.304 0.343 Qwen2.5-3b-Base SEARCH-R1 w. mask 0.406 0.587 0.435 0.284 0.273 0.049 0.088 0.303 SEARCH-R1 w.o. mask 0.346 0.484 0.365 0.241 0.244 0.053 0.104 0.262 that PPO relies on a separate value function (critic), which re…"
+    }
+  ],
+  "answer": "Group Relative Policy Optimization (GRPO) differs from Proximal Policy Optimization (PPO) in several key ways:\n\n1. **Value Function Requirement**: GRPO does not rely on a separate value function (critic) for policy updates, whereas PPO requires a learned value function to estimate advantages, which can be slow and memory-intensive (source_id: loop_2025, chunk_id: 012; source_id: searchr1_2025, chunk_id: 038).\n\n2. **Convergence Speed**: GRPO generally converges faster than PPO due to its method of leveraging the average reward of multiple sampled outputs as a baseline, rather than depending on a learned value function (source_id: searchr1_2025, chunk_id: 025; source_id: searchr1_2025, chunk_id: 037).\n\n3. **Training Stability**: While GRPO may exhibit faster convergence, it can lead to instability and reward collapse after extended training steps. In contrast, PPO provides more stable training behavior, maintaining stability throughout the training process (source_id: searchr1_2025, chunk_id: 025; source_id: searchr1_2025, chunk_id: 038).\n\n4. **Implementation of KL Divergence**: GRPO regularizes by directly adding the KL divergence between the trained policy and the reference policy to the loss function, while PPO typically incorporates KL divergence as a penalty within the reward function (source_id: searchr1_2025, chunk_id: 013; source_id: loop_2025, chunk_id: 031).\n\nOverall, both methods achieve comparable final reward performance, indicating that they are effective for optimizing tasks, but they do so with different mechanisms and trade-offs in terms of speed and stability (source_id: searchr1_2025, chunk_id: 038).\n\n## References\n- searchr1_2025 → Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning\n- grpo_2024 → DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models\n- loop_2025 → Reinforcement Learning for Long-Horizon Interactive LLM Agents",
+  "citations_valid": [
+    {
+      "chunk_id": "loop_2025_chunk_012",
+      "source_id": "loop_2025",
+      "citation_raw": "source_id:loop_2025,chunk_id:12",
+      "resolved": true,
+      "manifest_ok": true
+    },
+    {
+      "chunk_id": "loop_2025_chunk_031",
+      "source_id": "loop_2025",
+      "citation_raw": "source_id:loop_2025,chunk_id:31",
+      "resolved": true,
+      "manifest_ok": true
+    }
+  ],
+  "citations_invalid": [],
+  "artifact_refs": [
+    "evidence_table_20260301_031324",
+    "/Users/sunny/Documents/z研二上半学期/95864 AI model/assignment1/outputs/artifacts/evidence_table_20260301_031324.json",
+    "/Users/sunny/Documents/z研二上半学期/95864 AI model/assignment1/outputs/artifacts/evidence_table_20260301_031324.md"
+  ],
+  "export_refs": []
+}

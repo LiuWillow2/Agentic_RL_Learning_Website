@@ -34,9 +34,14 @@ Answer the question following the rules in your system prompt."""
 
 class Generator:
 
-    def __init__(self, model: str = "gpt-4o-mini", base_dir: Path = None):
+    def __init__(
+        self,
+        model: str = "gpt-4o-mini",
+        base_dir: Path = None,
+        api_key: str | None = None,
+    ):
         self.model = model
-        self.client = OpenAI()
+        self.client = OpenAI(api_key=api_key) if api_key else OpenAI()
 
         if base_dir is None:
             base_dir = Path(__file__).resolve().parent.parent.parent

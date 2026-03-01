@@ -10,7 +10,7 @@ from src.rag.generate import Generator
 
 class RAGPipeline:
 
-    def __init__(self, base_dir: Path = None):
+    def __init__(self, base_dir: Path = None, api_key: str | None = None):
         if base_dir is None:
             base_dir = Path(__file__).resolve().parent.parent.parent
         self.base_dir = base_dir
@@ -20,7 +20,7 @@ class RAGPipeline:
         print("Loading retriever...")
         self.retriever = Retriever(base_dir)
         print("Loading generator...")
-        self.generator = Generator(base_dir=base_dir)
+        self.generator = Generator(base_dir=base_dir, api_key=api_key)
         print("Pipeline ready.\n")
 
     def run(

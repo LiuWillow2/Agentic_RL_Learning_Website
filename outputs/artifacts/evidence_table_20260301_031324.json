@@ -1,0 +1,29 @@
+{
+  "schema": "evidence_table_v1",
+  "created_at": "2026-03-01T03:13:24.863553+00:00",
+  "question": "How is GRPO differ from PPO?",
+  "num_rows": 2,
+  "truncated": false,
+  "rows": [
+    {
+      "claim": "**Value Function Requirement**: GRPO does not rely on a separate value function (critic) for policy updates, whereas PPO requires a learned value function to estimate advantages, which can be slow and memory-intensive",
+      "evidence_snippet": "�. (5) Per-action (per-token) importance weights are generally more stable as the learned policy pθ drifts from the sam- pling policy pψ. With a per-trajectory importance weight (Eq. 4), a change in a single token’s probability may stop the gradient update for the entire trajectory. With a per-token importance weight (Eq. 5), a change in a single token’s probability only influ…",
+      "source_id": "loop_2025",
+      "chunk_id": "loop_2025_chunk_012",
+      "confidence": 0.8,
+      "notes": "PARTIALLY_SUPPORTED: The chunk states that 'PPO generally uses a value function network to estimate advantages,' which supports the claim that PPO requires a learned value function. However, it does not explicitly state that GRPO does not rely on a value function, leaving that part of the claim unsupported."
+    },
+    {
+      "claim": "**Implementation of KL Divergence**: GRPO regularizes by directly adding the KL divergence between the trained policy and the reference policy to the loss function, while PPO typically incorporates KL divergence as a penalty within the reward function",
+      "evidence_snippet": "We formalized training interactive digital agents (IDAs) as a reinforcement learning (RL) problem. We presented a simple and effective learning algorithm (LOOP) for IDAs. Experimental results indicate that LOOP substantially im- proves agent performance. In particular, we showed that RL can produce meaningfully better IDAs after training on only a small number of scenarios. Mu…",
+      "source_id": "loop_2025",
+      "chunk_id": "loop_2025_chunk_031",
+      "confidence": 1.0,
+      "notes": "NOT_SUPPORTED: The evidence chunk does not mention GRPO, PPO, or KL divergence at all. Therefore, it does not support the claim regarding the differences in their implementations."
+    }
+  ],
+  "references": [
+    "- loop_2025: Kevin Chen, Marco Cusumano-Towner, Brody Huval, Aleksei Petrenko, Jackson Hamburger, Vladlen Koltun, Philipp Krahenbuhl (2025) “Reinforcement Learning for Long-Horizon Interactive LLM Agents” arXiv https://arxiv.org/abs/2502.01600"
+  ],
+  "missing_in_manifest": []
+}

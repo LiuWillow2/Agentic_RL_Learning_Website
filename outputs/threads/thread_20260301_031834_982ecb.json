@@ -1,0 +1,113 @@
+{
+  "thread_id": "thread_20260301_031834_982ecb",
+  "created_at": "2026-03-01T03:18:34.777547+00:00",
+  "query": "How does GiGPO differ from GRPO",
+  "mode": "hybrid",
+  "top_k": 10,
+  "retrieved": [
+    {
+      "chunk_id": "gigpo_2025_chunk_034",
+      "source_id": "gigpo_2025",
+      "section": "Method",
+      "retrieval_score": 0.032522,
+      "retrieval_rank": 1,
+      "snippet": "Sokoban [6×6] EZPoints Prompting Qwen2.5-VL 11.7 3.1 RL Training GRPO 67.1±4.7 86.9±3.4 RL Training GiGPOw/ std 76.9±2.7 100.0±0.0 RL Training GiGPOw/o std 81.0±3.6 100.0±0.0 DAPO [20], which builds on GRPO with dynamic sampling and clip-higher techniques. We integrate both into GiGPO, yielding a variant denoted as GiGPOdynamic. As shown in Table 4, DAPO improves over GRPO, confirming the benefits of its techniques.…"
+    },
+    {
+      "chunk_id": "gigpo_2025_chunk_032",
+      "source_id": "gigpo_2025",
+      "section": "Method",
+      "retrieval_score": 0.030769,
+      "retrieval_rank": 2,
+      "snippet": "100 200 221.97 24.99 25.96 89.86 Rollout Old Prob Ref Prob Update AE Grouping AS 0.0 0.5 1.0 0.05 0.01 0.53 Time (s) Figure 6: Per-iteration training time breakdown of GiGPO. Blue bars indi- cate shared components with GRPO. Orange bars show GiGPO-specific ad- ditions. The y-axis uses a broken scale to accommodate small values. Lastly, we analyze the computational budget of GiGPO. GiGPO shares the same core architec…"
+    },
+    {
+      "chunk_id": "gigpo_2025_chunk_010",
+      "source_id": "gigpo_2025",
+      "section": "Preliminaries",
+      "retrieval_score": 0.030579,
+      "retrieval_rank": 3,
+      "snippet": "��𝑎′′′′ Step 2 Step 3 Step 4 Step 1 Step 2 Step 3 Step 4 Step 1 Step 2 Step 3 Step 4 Step 1 Figure 1: Comparison of multi-turn LLM agent training. Left: Vanilla GRPO rolls out a group of full trajectories and computes episode-level advantages. Middle: Constructing step-level groups via additional per-state rollouts (e.g., a′ 4, a′′ 4, a′′′ 4 , . . . ) enables fine-grained feedback but incurs prohibitive computationa…"
+    },
+    {
+      "chunk_id": "gigpo_2025_chunk_011",
+      "source_id": "gigpo_2025",
+      "section": "Preliminaries",
+      "retrieval_score": 0.030303,
+      "retrieval_rank": 4,
+      "snippet": ") Episode relative advantages capture the holistic effectiveness of each trajectory, providing a stable, global training signal. (2) Step relative advantages zoom in on which actions outperform their peers within the same state, endowing the gradient with fine-grained credit. Figure 2 presents an overview of the GiGPO training pipeline. In the remainder of this section, we will detail the computation of episode-leve…"
+    },
+    {
+      "chunk_id": "gigpo_2025_chunk_025",
+      "source_id": "gigpo_2025",
+      "section": "Method",
+      "retrieval_score": 0.027584,
+      "retrieval_rank": 5,
+      "snippet": ".0 64.0±8.4 92.5±2.4 89.5±7.0 80.3±2.0 68.8±8.3 80.4±2.7 81.4±3.1 68.7±5.1 RL Training RLOO 87.6±4.3 78.2±8.3 87.3±5.8 81.3±7.6 71.9±5.2 48.9±8.4 75.5±4.6 80.3±3.2 65.7±4.0 RL Training GRPO 90.8±5.1 66.1±6.7 89.3±5.4 74.7±6.9 72.5±5.4 64.7±7.3 77.6±5.2 79.3±2.8 66.1±3.7 RL Training GiGPOw/ std 97.7±1.6 82.7±7.9 98.8±1.6 83.7±7.2 89.3±8.2 79.2±6.6 90.8±1.3 84.4±2.9 72.8±3.2 RL Training GiGPOw/o std 91.8±5.4 88.6±6.3…"
+    },
+    {
+      "chunk_id": "gigpo_2025_chunk_021",
+      "source_id": "gigpo_2025",
+      "section": "Experiment",
+      "retrieval_score": 0.025794,
+      "retrieval_rank": 6,
+      "snippet": "World and WebShop. As shown, closed-source LLMs offer only moderate performance: Gemini-2.5-Pro reaches 60.3% success on ALFWorld and 35.9% on WebShop, while GPT-4o lags further behind. Open-source prompt-only agents (e.g., ReAct and Reflexion) show marginal improvements over vanilla prompting but still underperform, underscoring the difficulty of long-horizon control without post-training. RL training brings substa…"
+    },
+    {
+      "chunk_id": "gigpo_2025_chunk_035",
+      "source_id": "gigpo_2025",
+      "section": "Method",
+      "retrieval_score": 0.025562,
+      "retrieval_rank": 7,
+      "snippet": "Score Success Rate (%) Prompting Qwen2.5 23.1 5.2 RL Training GRPO 75.8±3.5 56.8±3.8 RL Training DAPO 84.6±2.9 66.1±3.2 RL Training GiGPOdynamic 87.5±1.6 75.0±3.5 E.5 Sensitivity Analysis on ω We further analyze GiGPO’s sensitivity to the key hyperparameter ω, which balances the episode-level advantage AE and the step-level advantage AS. We conducted experiments on the WebShop task, using Qwen2.5-1.5B-Instruct. Tabl…"
+    },
+    {
+      "chunk_id": "loop_2025_chunk_016",
+      "source_id": "loop_2025",
+      "section": "3. Preliminaries",
+      "retrieval_score": 0.016393,
+      "retrieval_rank": 8,
+      "snippet": "(Eq. 5). We randomly shuffle trajectories irrespective of their initial state-context pair (s0, c). This process is summarized in Algorithm 1. PPO with tokens, trajectories, and turns. In Line 9 of Algorithm 1, we experiment with per-token (Eq. 5), per- trajectory (Eq. 4), or per-turn importance weights (Figure 2). 4 Reinforcement Learning for Long-Horizon Interactive LLM Agents LOOP as REINFORCE Leave-One-Out (Ahma…"
+    },
+    {
+      "chunk_id": "searchr1_2025_chunk_042",
+      "source_id": "searchr1_2025",
+      "section": "Method",
+      "retrieval_score": 0.016129,
+      "retrieval_rank": 9,
+      "snippet": "and stability in GRPO training. 0 100 200 300 400 500 Step 0.0 0.1 0.2 0.3 0.4 0.5 Train Reward size=5 size=3 size=1 Figure 7: The training dynamics of SEARCH-R1 (GRPO) with different group size. (LLM: Qwen2.5-7b-base) 19 Published as a conference paper at COLM 2025 Table 8: The group size study of SEARCH-R1 (GRPO) on seven datasets. (LLM: Qwen2.5-7b- base)"
+    },
+    {
+      "chunk_id": "survey_2025_chunk_020",
+      "source_id": "survey_2025",
+      "section": "Method",
+      "retrieval_score": 0.015873,
+      "retrieval_rank": 10,
+      "snippet": "PO (Yu et al., 2025e) Surrogate of GRPO’s Decoupled clip and dynamic sampling GSPO (Zheng et al., 2025a) Surrogate of GRPO’s Define the importance ratio based on sequence likeli- hood and performs sequence-level clipping, rewarding, and optimization GMPO (Zhao et al., 2025f) Surrogate of GRPO’s Geometric mean of token-level rewards ProRL (Liu et al., 2025h) Same as GRPO’s Reference policy reset Posterior-GRPO (Fan e…"
+    }
+  ],
+  "answer": "GiGPO differs from GRPO primarily in its approach to credit assignment during training. While GRPO computes episode-level advantages for entire trajectories, which can limit the granularity of feedback, GiGPO introduces a two-level grouping structure that allows for both episode-level and step-level advantage estimations. This enables GiGPO to provide fine-grained feedback by retroactively grouping actions that share the same environment state across trajectories, thus improving the precision of credit assignment (gigpo_2025, chunk_10; gigpo_2025, chunk_11).\n\nAdditionally, GiGPO maintains the computational efficiency of GRPO by sharing the same core architecture and incurring minimal additional time costs for its new components, such as step-relative advantage estimation (gigpo_2025, chunk_32). This contrasts with GRPO's limitations in providing detailed feedback for individual steps, which can hinder performance in long-horizon tasks (gigpo_2025, chunk_6).\n\n## References\n- gigpo_2025 → Group-in-Group Policy Optimization for LLM Agent Training\n- loop_2025 → Reinforcement Learning for Long-Horizon Interactive LLM Agents\n- searchr1_2025 → Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning\n- survey_2025 → The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+  "citations_valid": [
+    {
+      "chunk_id": "gigpo_2025_chunk_032",
+      "source_id": "gigpo_2025",
+      "citation_raw": "(gigpo_2025, chunk 32)",
+      "resolved": true,
+      "manifest_ok": true
+    },
+    {
+      "chunk_id": "gigpo_2025_chunk_006",
+      "source_id": "gigpo_2025",
+      "citation_raw": "(gigpo_2025, chunk 6)",
+      "resolved": true,
+      "manifest_ok": true
+    }
+  ],
+  "citations_invalid": [],
+  "artifact_refs": [
+    "evidence_table_20260301_031824",
+    "/Users/sunny/Documents/z研二上半学期/95864 AI model/assignment1/outputs/artifacts/evidence_table_20260301_031824.json",
+    "/Users/sunny/Documents/z研二上半学期/95864 AI model/assignment1/outputs/artifacts/evidence_table_20260301_031824.md"
+  ],
+  "export_refs": []
+}

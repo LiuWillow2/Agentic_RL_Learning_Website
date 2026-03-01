@@ -1,9 +1,10 @@
-PYTHON = python
+PYTHON = python3
+STREAMLIT = streamlit
 
-.PHONY: install ingest chunk index build query eval all clean
+.PHONY: install ingest chunk index build query eval portal all clean
 
 install:
-	pip install -r requirements.txt
+	$(PYTHON) -m pip install -r requirements.txt
 
 ingest:
 	$(PYTHON) -m src.ingest.parse
@@ -23,6 +24,9 @@ query:
 
 eval:
 	$(PYTHON) -m src.eval.evaluate
+
+portal:
+	$(STREAMLIT) run src/app/app.py
 
 all: install build eval
 

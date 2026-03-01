@@ -1,8 +1,22 @@
-# Personal Research Portal — Phase 2: Research-Grade RAG
+# Personal Research Portal — Phase 3: Research Portal Product
 
 **Domain**: Agentic Reinforcement Learning (Agentic RL) for LLM Agents
 
-## Quick Start (5 minutes)
+## Phase 3 Quick Start (Portal)
+
+```bash
+pip install -r requirements.txt
+
+cp .env.example .env
+
+make build
+
+make portal
+```
+
+The portal supports: search → ask (with citations) → evidence table artifact → export → threads/history → evaluation view.
+
+## Phase 2 Quick Start (CLI RAG + Eval)
 
 ```bash
 pip install -r requirements.txt
@@ -62,6 +76,10 @@ assignment1/
 │   ├── index/                  # FAISS + BM25 index files
 │   └── data_manifest.csv       # Source metadata (20 rows)
 ├── src/
+│   ├── app/
+│   │   ├── app.py               # Streamlit entrypoint (Phase 3 portal)
+│   │   ├── pages/               # Threads + Evaluation pages
+│   │   └── lib/                 # portal utilities (citations, threads, exports)
 │   ├── ingest/
 │   │   ├── parse.py            # PDF → structured text with sections
 │   │   └── chunk.py            # Section-aware chunking (512 tokens, 100 overlap)
@@ -74,7 +92,7 @@ assignment1/
 │       ├── queries.json        # 20 evaluation queries
 │       └── evaluate.py         # Run eval set + compute metrics
 ├── logs/                       # JSONL run logs
-├── outputs/                    # Evaluation results
+├── outputs/                    # eval results + generated artifacts/exports/threads
 └── report/                     # Phase 1 & 2 evaluation report
 ```
 

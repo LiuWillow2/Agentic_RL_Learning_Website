@@ -225,9 +225,9 @@ class SupportJudge:
         "NOT_SUPPORTED": 0.0,
     }
 
-    def __init__(self, model: str = "gpt-4o-mini"):
+    def __init__(self, model: str = "gpt-4o-mini", api_key: str | None = None):
         self.model = model
-        self.client = OpenAI()
+        self.client = OpenAI(api_key=api_key) if api_key else OpenAI()
 
     def judge_single(self, question: str, claim_text: str,
                      chunk_text: str | None) -> dict:
@@ -289,9 +289,9 @@ class SupportJudge:
 
 class RelevanceJudge:
 
-    def __init__(self, model: str = "gpt-4o-mini"):
+    def __init__(self, model: str = "gpt-4o-mini", api_key: str | None = None):
         self.model = model
-        self.client = OpenAI()
+        self.client = OpenAI(api_key=api_key) if api_key else OpenAI()
 
     def judge(self, question: str, answer: str,
               context_text: str) -> dict:
@@ -327,9 +327,9 @@ class RelevanceJudge:
 
 class RefusalJudge:
 
-    def __init__(self, model: str = "gpt-4o-mini"):
+    def __init__(self, model: str = "gpt-4o-mini", api_key: str | None = None):
         self.model = model
-        self.client = OpenAI()
+        self.client = OpenAI(api_key=api_key) if api_key else OpenAI()
 
     def judge(self, question: str, answer: str,
               context_text: str) -> dict:
